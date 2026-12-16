@@ -1,0 +1,23 @@
+{
+  "name": "aijadonglog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.174.0"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

@@ -1,0 +1,179 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  getPublishedPosts,
+  formatDate,
+  isoDate,
+  postHref,
+  readingTime,
+  type Post,
+} from '../../lib/posts';
+import { categoryHref, categorySlugOf } from '../../lib/categories';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const posts = await getPublishedPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      // 글 목록은 최신순. index+1 은 더 오래된 글(이전 글), index-1 은 더 최신 글(다음 글).
+      older: index + 1 < posts.length ? posts[index + 1] : undefined,
+      newer: index - 1 >= 0 ? posts[index - 1] : undefined,
+    },
+  }));
+};
+
+interface Props {
+  post: Post;
+  older?: Post;
+  newer?: Post;
+}
+const { post, older, newer } = Astro.props;
+const { Content, headings } = await render(post);
+const catSlug = categorySlugOf(post.data.category);
+const minutes = readingTime(post.body ?? '');
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  publishedTime={isoDate(post.data.pubDate)}
+  tags={post.data.tags}
+>
+  <article class="post-page">
+    <div class="wrap">
+      <header class="post-header">
+        <nav class="breadcrumb" aria-label="위치">
+          <a href="/">홈</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="/blog/">전체 글</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href={categoryHref(post.data.category)}>{post.data.category}</a>
+        </nav>
+
+        <span class="chip" data-cat={catSlug}>{post.data.category}</span>
+        <h1>{post.data.title}</h1>
+
+        <div class="post-meta">
+          <span class="author">케빈</span>
+          <span class="card-dot" aria-hidden="true"></span>
+          <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+          <span class="card-dot" aria-hidden="true"></span>
+          <span>{minutes}분 읽기</span>
+        </div>
+      </header>
+
+      <div class="prose" id="post-content" data-post-slug={post.id}>
+        <Content />
+      </div>
+
+      <footer class="post-footer">
+        {
+          post.data.tags.length > 0 && (
+            <ul class="tag-list" aria-label="태그">
+              {post.data.tags.map((tag) => (
+                <li class="tag">#{tag}</li>
+              ))}
+            </ul>
+          )
+        }
+        <p class="post-note">
+          이 글은 운영자가 직접 해 본 과정을 기록한 것입니다. 도구 버전이나 정책이 바뀌면 결과가
+          달라질 수 있습니다. · <a href={categoryHref(post.data.category)}>{post.data.category}</a> 글 더 보기
+        </p>
+
+        <nav class="post-nav" aria-label="이전·다음 글">
+          {
+            older ? (
+              <a href={postHref(older)}>
+                <span class="nav-label">← 이전 글</span>
+                <span class="nav-title">{older.data.title}</span>
+              </a>
+            ) : (
+              <span class="nav-spacer" aria-hidden="true" />
+            )
+          }
+          {
+            newer ? (
+              <a class="nav-next" href={postHref(newer)}>
+                <span class="nav-label">다음 글 →</span>
+                <span class="nav-title">{newer.data.title}</span>
+              </a>
+            ) : (
+              <span class="nav-spacer" aria-hidden="true" />
+            )
+          }
+        </nav>
+      </footer>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  const prose = document.getElementById('post-content');
+
+  if (prose) {
+    // 표: 가로 스크롤 래퍼로 감싼다. (계산기 위젯 안의 표는 제외)
+    prose.querySelectorAll<HTMLTableElement>('table').forEach((table) => {
+      if (table.closest('.adcalc')) return;
+      if (table.parentElement?.classList.contains('table-wrap')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      table.parentNode?.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+
+    // 코드 블록: 복사 버튼을 단다.
+    prose.querySelectorAll<HTMLPreElement>('pre').forEach((pre) => {
+      if (pre.parentElement?.classList.contains('code-wrap')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'code-wrap';
+      pre.parentNode?.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'copy-btn';
+      button.textContent = '복사';
+      button.setAttribute('aria-label', '코드 복사');
+
+      let timer: number | undefined;
+      button.addEventListener('click', async () => {
+        const code = pre.querySelector('code') ?? pre;
+        const text = code.textContent ?? '';
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        } catch {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          try {
+            ok = document.execCommand('copy');
+          } catch {
+            ok = false;
+          }
+          area.remove();
+        }
+        button.textContent = ok ? '복사됨' : '복사 실패';
+        button.classList.toggle('is-copied', ok);
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          button.textContent = '복사';
+          button.classList.remove('is-copied');
+        }, 1800);
+      });
+
+      wrap.appendChild(button);
+    });
+  }
+</script>

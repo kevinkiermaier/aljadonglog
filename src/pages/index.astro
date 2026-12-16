@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPublishedPosts } from '../lib/posts';
+import { categories, categorySlugOf } from '../lib/categories';
+
+const posts = await getPublishedPosts();
+const counts = new Map<string, number>();
+for (const post of posts) {
+  const slug = categorySlugOf(post.data.category);
+  counts.set(slug, (counts.get(slug) ?? 0) + 1);
+}
+---
+
+<BaseLayout
+  title="AI 자동로그"
+  description="AI 도구로 블로그와 업무를 자동화하면서 직접 해 보고, 실패하고, 고친 과정을 기록합니다."
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-eyebrow">AI로 일을 줄이는 실전 기록</p>
+        <h1>AI 자동로그</h1>
+        <p class="lead">
+          블로그 5개를 AI로 운영하면서 직접 해 본 것만 기록합니다. 잘된 방법보다 막힌 지점과 고친
+          과정을 먼저 남깁니다.
+        </p>
+      </div>
+      <div class="hero-meta" aria-label="블로그 현황">
+        <span class="issue">ISSUE NO. 01</span>
+        <span><strong>2026년 12월 16일</strong> 기준</span>
+        <span>글 <strong>{posts.length}편</strong> · 카테고리 <strong>{categories.length}개</strong></span>
+        <span>직접 해 본 것만 기록합니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="feed-section" aria-labelledby="recent-heading">
+    <div class="wrap">
+      <div class="feed-head">
+        <h2 class="feed-title" id="recent-heading">최근 글</h2>
+        <span class="feed-count" id="feed-count">{posts.length}편의 글</span>
+      </div>
+
+      <div class="filter-tabs" role="group" aria-label="카테고리 필터">
+        <button class="filter-tab" type="button" data-filter="all" aria-pressed="true">
+          전체 <span class="count">{posts.length}</span>
+        </button>
+        {
+          categories.map((category) => (
+            <button
+              class="filter-tab"
+              type="button"
+              data-filter={category.slug}
+              aria-pressed="false"
+            >
+              {category.name} <span class="count">{counts.get(category.slug) ?? 0}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="post-grid" id="post-grid">
+        {posts.map((post, index) => <PostCard post={post} featured={index === 0} />)}
+      </div>
+
+      <p class="empty-state" id="empty-state" hidden>이 카테고리의 글은 아직 준비 중입니다.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-post-card]'));
+  const countEl = document.getElementById('feed-count');
+  const emptyEl = document.getElementById('empty-state');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.getAttribute('data-filter') ?? 'all';
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = filter === 'all' || card.getAttribute('data-category') === filter;
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+
+      if (countEl) countEl.textContent = `${visible}편의 글`;
+      if (emptyEl) emptyEl.hidden = visible !== 0;
+    });
+  });
+</script>

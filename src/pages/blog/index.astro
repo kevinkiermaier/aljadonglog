@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPublishedPosts } from '../../lib/posts';
+import { categories } from '../../lib/categories';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="전체 글"
+  description="AI 자동로그에 실린 모든 글을 한곳에 모았습니다."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="page-eyebrow">ALL POSTS</p>
+      <h1>전체 글</h1>
+      <p>AI 도구로 블로그를 운영하며 직접 해 보고, 막히고, 고친 기록을 모두 모았습니다.</p>
+      <div class="cat-pills">
+        <a class="cat-pill" href="/category/" aria-current="page">전체 ({posts.length})</a>
+        {
+          categories.map((category) => (
+            <a class="cat-pill" href={`/category/${category.slug}/`}>
+              {category.name}
+            </a>
+          ))
+        }
+      </div>
+    </header>
+  </div>
+
+  <section class="feed-section" style="padding-top: 8px;">
+    <div class="wrap">
+      <div class="post-grid">
+        {posts.map((post) => <PostCard post={post} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
