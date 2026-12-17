@@ -4,7 +4,6 @@ import { categories } from '../lib/categories';
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
   path === href || path === href.replace(/\/$/, '') || path.startsWith(href);
-const aboutActive = isActive('/about/');
 ---
 
 <header class="site-header">
@@ -25,7 +24,6 @@ const aboutActive = isActive('/about/');
           </a>
         ))
       }
-      <a href="/about/" aria-current={aboutActive ? 'page' : undefined}>소개</a>
     </nav>
 
     <div class="header-actions">

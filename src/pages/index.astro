@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import { getPublishedPosts } from '../lib/posts';
+import { getPublishedPosts, formatDate } from '../lib/posts';
 import { categories, categorySlugOf } from '../lib/categories';
 
 const posts = await getPublishedPosts();
+const issueDate = formatDate(posts[0]?.data.pubDate ?? new Date());
 const counts = new Map<string, number>();
 for (const post of posts) {
   const slug = categorySlugOf(post.data.category);
@@ -28,7 +29,7 @@ for (const post of posts) {
       </div>
       <div class="hero-meta" aria-label="블로그 현황">
         <span class="issue">ISSUE NO. 01</span>
-        <span><strong>2026년 12월 16일</strong> 기준</span>
+        <span><strong>{issueDate}</strong> 기준</span>
         <span>글 <strong>{posts.length}편</strong> · 카테고리 <strong>{categories.length}개</strong></span>
         <span>직접 해 본 것만 기록합니다.</span>
       </div>
