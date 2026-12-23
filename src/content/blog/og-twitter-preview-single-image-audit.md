@@ -8,6 +8,8 @@ draft: false
 order: 29
 ---
 
+<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>공유 미리보기가 구별되는지 확인하기</strong><p>같은 카테고리의 두 글을 메신저의 내 대화창에 붙여 넣고 제목과 대표 이미지가 어떻게 보이는지 비교하세요.</p><p class="check">이미지가 같다면 작은 화면에서 잘리는 제목 앞부분만으로도 두 글을 구분할 수 있는지 확인합니다.</p></aside>
+
 글 주소를 카카오톡이나 슬랙에 붙이면 제목과 설명, 썸네일이 뜹니다. 이 미리보기가 어디서 오는지 확인한 적은 없었습니다. 오늘 사이트맵에 실린 주소 37개를 모두 요청해서 `<head>`에 들어 있는 공유용 메타 태그를 세어 봤습니다.
 
 근거는 세 가지입니다.
@@ -56,3 +58,6 @@ order: 29
 주소 규칙을 정할 때는 [Cloudflare Workers 정적 자산 URL 규칙](/blog/cloudflare-static-assets-url-rules/)에서 확인한 슬래시·대소문자 처리 기준을 그대로 따라야 합니다.
 
 공유 미리보기에 쓰이는 설명 문장의 길이는 [AI 초안 28편 제목·설명 길이 점검](/blog/ai-draft-28-title-description-lengths/)에 따로 셌습니다. 날짜 메타 태그(`article:published_time`) 쪽은 [pubDate를 날짜만 적으면 UTC 자정이 된다](/blog/pubdate-date-only-utc-midnight/)에, 피드에 실리는 값은 [RSS 피드 검증 스크립트](/blog/rss-feed-sitemap-check-script/)에 적었습니다. 발행 전 점검([발행 전 마크다운 점검 스크립트](/blog/python-publish-checklist-script/))의 11개 항목에도 공유용 메타 태그 검사는 없습니다.
+
+**이어서 해보기**  
+[어떤 장면을 캡처할까?](/blog/blog-posts-zero-images-audit/)

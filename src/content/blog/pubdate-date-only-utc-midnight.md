@@ -8,6 +8,10 @@ draft: false
 order: 32
 ---
 
+<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>날짜가 하루 밀리는 이유 재현하기</strong><p>2026-12-23T00:00:00Z와 2026-12-23T00:00:00+09:00을 각각 UTC로 표시해 보세요.</p><details><summary>파이썬으로 UTC 날짜 확인하기</summary><pre>from datetime import datetime, timezone
+d = datetime.fromisoformat(&quot;2026-12-23T00:00:00+09:00&quot;)
+print(d.astimezone(timezone.utc).date())  # 2026-12-22</pre></details><p class="check">첫 값은 23일 0시, 둘째 값은 22일 15시입니다. 달력 날짜만 필요한 값인지 실제 발행 시각인지부터 정하세요.</p></aside>
+
 이 사이트 글의 프론트매터에는 `pubDate: 2026-12-20`처럼 날짜만 적습니다. 그런데 빌드하면 같은 값이 세 곳에 다르게 찍힙니다. 화면에는 "2026년 12월 20일", RSS에는 `Sun, 20 Dec 2026 00:00:00 GMT`, 메타 태그에는 `2026-12-20T00:00:00.000Z`입니다. 왜 이렇게 되는지 코드와 라이브 출력으로 확인했습니다.
 
 근거는 세 가지입니다.
@@ -52,3 +56,6 @@ order: 32
 - 시간까지 적어야 할 일이 생기면(예: 오전 0시 30분 발행) 날짜만 쓰는 규칙을 깨야 합니다. 시간대 표기(`+09:00`) 없이 시각을 적으면 이번처럼 UTC로 해석돼 9시간 어긋납니다.
 - 다시 빌드했을 때의 수정 시각이나 `lastmod`를 넣을지는 아직 정하지 않았습니다.
 - 피드 값은 [RSS 피드 검증 스크립트](/blog/rss-feed-sitemap-check-script/)로 배포 후 세고, 공유 미리보기 쪽 메타 태그는 [공유 미리보기 태그 점검](/blog/og-twitter-preview-single-image-audit/)에 함께 적었습니다.
+
+**이어서 해보기**  
+[구조화 데이터에 넣을 값 대조하기](/blog/no-json-ld-structured-data-yet/)

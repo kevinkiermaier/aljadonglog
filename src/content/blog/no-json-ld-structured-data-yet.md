@@ -8,6 +8,8 @@ draft: false
 order: 42
 ---
 
+<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>구조화 데이터에 넣을 값 대조하기</strong><p>글 하나에서 화면에 표시된 제목, 작성자, 발행일을 먼저 적습니다. 마크업을 추가한 뒤 리치 결과 테스트에서 같은 페이지를 검사하세요.</p><p class="check">화면의 날짜와 도구가 읽은 날짜가 다르면 시간대를 먼저 대조합니다. 검사 통과와 검색 노출은 별개입니다.</p></aside>
+
 12월 21일 [공유 미리보기 태그 점검](/blog/og-twitter-preview-single-image-audit/)에서는 `<head>` 안의 `og:`·`twitter:` 메타 태그를 봤고, 12월 22일 [pubDate를 날짜만 적으면 UTC 자정이 된다](/blog/pubdate-date-only-utc-midnight/)에서는 `article:published_time` 값을 봤습니다. 오늘은 같은 `<head>` 안에서 구조화 데이터(JSON-LD)를 찾아봤습니다. 결과부터 적으면 빌드한 HTML 어디에도 없습니다.
 
 근거는 세 가지입니다.
@@ -92,3 +94,6 @@ grep -rn 'ld+json' src/ --include='*.astro' --include='*.ts' | wc -l
 1. `BaseLayout.astro`에 글 페이지용 `BlogPosting` JSON-LD를 추가하고, `datePublished`·`author`·`mainEntityOfPage` 값이 기존 메타 태그와 같은지 확인합니다.
 2. [발행 전 마크다운 점검 스크립트](/blog/python-publish-checklist-script/)나 [배포 직후 확인 스크립트](/blog/post-deploy-http-check-script/)에 `ld+json` 유무를 세는 줄을 붙입니다. 지금은 위 `grep` 한 줄로 직접 셉니다.
 3. 넣은 뒤 [로컬 빌드와 라이브 HTML 비교 스크립트](/blog/dist-live-diff-script/)로 빌드와 라이브의 차이가 없는지 봅니다.
+
+**이어서 해보기**  
+[날짜가 하루 밀리는 이유 재현하기](/blog/pubdate-date-only-utc-midnight/)

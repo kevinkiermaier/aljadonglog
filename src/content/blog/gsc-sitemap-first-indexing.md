@@ -8,6 +8,8 @@ draft: false
 order: 9
 ---
 
+<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>발견과 색인 구분하기</strong><p>사이트맵 안에서 실제 글 주소 하나를 찾은 뒤 Search Console의 URL 검사에 동일한 주소를 넣습니다.</p><div class="steps"><span>1. 사이트맵 수록</span><span>2. URL 검사</span><span>3. 색인 상태</span></div><p class="check">사이트맵에 들어 있는지와 색인이 생성됐는지를 두 칸에 따로 적어 두세요.</p></aside>
+
 사이트가 인터넷에 뜨는 일과 검색에 나오는 일은 다릅니다. 12월 16일에 글 8편을 올려 `jadonglog.com`이 HTTP 200으로 응답하는 것까지 확인했지만, 그 상태로 구글에 "AI 자동로그"를 검색하면 나오지 않습니다. **주소가 살아 있는 것과 색인이 생성된 것은 별개의 단계**입니다.
 
 이 글은 그 사이에 하는 일의 순서를 정리한 것입니다. 12월 17일에 5편을 더 올리면서 사이트맵과 robots.txt를 다시 확인했고, Search Console에 제출한 뒤 무엇을 어떤 순서로 보게 되는지 Google 도움말 원문과 함께 맞춰 봤습니다.
@@ -167,3 +169,6 @@ URL 검사 결과나 `페이지 색인 생성` 보고서에 나오는 상태는 
 이 사이트를 Cloudflare에 올리면서 막혔던 지점은 [Astro 블로그를 Cloudflare에 올리다 막힌 3곳](/blog/astro-cloudflare-deploy-3-blocks/)에, 글을 자동으로 쌓는 구조는 [GitHub 자동 배포로 갈아타는 구조](/blog/cloudflare-workers-github-auto-deploy/)에 정리해 두었습니다. 색인 다음 단계인 애드센스 준비는 [애드센스 코드를 넣기 전에 확인할 것](/blog/adsense-before-ad-code/)에 이어서 적었습니다.
 
 이 글을 쓰는 시점에 5편은 색인 요청을 넣고 결과를 기다리는 중입니다. 실제로 며칠이 걸렸는지는 확인되는 대로 덧붙이겠습니다.
+
+**이어서 해보기**  
+[RSS에 빠진 글 찾기](/blog/rss-feed-sitemap-check-script/)

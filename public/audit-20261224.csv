@@ -1,0 +1,44 @@
+﻿URL,최초 발행일,제목,제목 글자 수,설명 글자 수,태그 수,다른 글 링크 수
+https://jadonglog.com/blog/about-page-live-only-mismatch/,2026-12-22,라이브에만 되살아난 소개 페이지: 저장소와 어긋난 사이트를 맞춘 기록,38,124,4,3
+https://jadonglog.com/blog/adsense-before-ad-code/,2026-12-17,애드센스 코드를 넣기 전에 사이트에서 먼저 고칠 것: ads.txt·개인정보처리방침·광고 자리,52,135,5,4
+https://jadonglog.com/blog/adsense-low-value-content-checklist/,2026-12-16,애드센스 신청 전 AI 초안을 점검하는 네 가지 방법,29,127,5,3
+https://jadonglog.com/blog/adsense-publisher-id-waiting-day7/,2026-12-23,애드센스 연결 전 빈 ads.txt와 소유권 확인을 구분하는 법,35,153,5,6
+https://jadonglog.com/blog/adsense-revenue-reverse-calculator/,2026-12-16,월 목표 수익 넣으면 필요한 방문자·글 수 뽑아주는 애드센스 역산 계산기 (+파이썬·웹 코드),52,137,5,1
+https://jadonglog.com/blog/ai-draft-18-posts-structure-stats/,2026-12-19,AI 초안 18편을 숫자로 세어 봤다: 글자 수·소제목·표가 지시와 달랐던 지점,44,140,5,3
+https://jadonglog.com/blog/ai-draft-28-title-description-lengths/,2026-12-21,"AI 초안 28편 제목·설명 길이 점검: 60자 넘는 제목 0편, 기준을 벗어난 설명 3편",50,156,5,14
+https://jadonglog.com/blog/ai-draft-evidence-labels-audit/,2026-12-20,AI 초안 23편의 '근거' 표시를 세어 봤다: 근거·판단·가정이 든 글은 몇 편인가,47,121,5,9
+https://jadonglog.com/blog/ai-draft-paragraph-openers/,2026-12-22,"AI 초안 33편 문단 499개의 첫 두 단어: '이 글은' 15번, '근거는 세' 8번",49,151,4,4
+https://jadonglog.com/blog/ai-draft-sentence-length-stats/,2026-12-23,"AI 초안에서 긴 문장 찾기, 파이썬으로 1,267문장 분석하기",35,152,5,10
+https://jadonglog.com/blog/ai-draft-tells-six-patterns/,2026-12-17,AI 초안이 티나는 문장 6가지: 프롬프트에 넣은 금지 규칙과 발행 전 편집 순서,45,131,5,3
+https://jadonglog.com/blog/ai-draft-title-colon-pattern/,2026-12-23,AI가 쓴 제목 38개 중 35개가 비슷했다. 내 글의 반복 패턴 찾기,39,158,5,6
+https://jadonglog.com/blog/ai-prompt-context-four-inputs/,2026-12-18,AI 초안 프롬프트에 넣는 4가지: 오늘 날짜·기존 글 목록·금지 표현·분량,42,132,5,3
+https://jadonglog.com/blog/ai-review-pass-second-call/,2026-12-19,AI 초안 검수를 따로 맡긴 두 번째 호출: 검수 프롬프트가 오늘 5편에서 잡은 것,46,134,5,5
+https://jadonglog.com/blog/astro-cloudflare-deploy-3-blocks/,2026-12-16,"Astro 블로그를 Cloudflare에 올리다 막힌 3곳: 로그인 시간 초과, Pages 명령, 빈 배포",59,75,4,1
+https://jadonglog.com/blog/blog-posts-zero-images-audit/,2026-12-20,글 23편에 본문 이미지가 0장: alt 점검만 있고 이미지가 없어 아직 못 한 것,46,119,5,6
+https://jadonglog.com/blog/claude-vs-codex-blog-workflow/,2026-12-16,Claude vs Codex 블로그 자동화 실전 비교: 글 10편 기준 비용·속도·수정 포인트,52,128,5,2
+https://jadonglog.com/blog/cloudflare-static-assets-url-rules/,2026-12-20,Cloudflare Workers 정적 자산 URL 규칙: 슬래시 307·대문자 404를 직접 요청해 봤다,59,154,5,6
+https://jadonglog.com/blog/cloudflare-workers-github-auto-deploy/,2026-12-16,Astro 블로그 로컬 Wrangler 배포에서 GitHub 자동 배포로 갈아타는 구조와 체크포인트,55,170,5,2
+https://jadonglog.com/blog/daily-five-posts-day4-review/,2026-12-19,블로그 발행 4일차에 남긴 기록을 다음 점검에 쓰는 방법,31,130,5,11
+https://jadonglog.com/blog/daily-five-posts-day7-review/,2026-12-22,"블로그 운영 첫 주 점검, 발행한 글과 빠진 글을 세는 방법",33,151,5,15
+https://jadonglog.com/blog/daily-five-posts-preflight-checks/,2026-12-18,매일 5편 발행 루틴에 넣은 사전 점검 6가지: 주제·슬러그 중복을 먼저 막는다,44,154,5,2
+https://jadonglog.com/blog/daily-five-posts-timing-record/,2026-12-23,매일 글 5편을 올릴 때 어디서 시간이 걸릴까?,26,152,5,5
+https://jadonglog.com/blog/dist-live-diff-script/,2026-12-22,로컬 빌드와 라이브 HTML 비교 스크립트: 배포 전 차이를 줄 단위로 찾기,42,142,5,5
+https://jadonglog.com/blog/github-actions-workflow-not-committed/,2026-12-18,GitHub Actions 배포 워크플로를 만들고도 커밋하지 않은 이유: 시크릿 없이 푸시하면 생기는 일,58,137,5,2
+https://jadonglog.com/blog/gsc-sitemap-first-indexing/,2026-12-17,Search Console 사이트맵 제출부터 첫 색인 확인까지: 새 사이트에서 본 순서와 화면,52,159,5,4
+https://jadonglog.com/blog/inbound-internal-link-audit-script/,2026-12-20,내부 링크 역방향 세기 스크립트: 들어오는 링크가 0개인 글 찾기,36,115,5,8
+https://jadonglog.com/blog/make-vs-n8n-vs-python-automation/,2026-12-16,블로그 자동화 Make vs n8n vs 파이썬: 월 유지비와 실제로 막히는 지점,45,127,5,1
+https://jadonglog.com/blog/naver-adpost-hold-5-blogs/,2026-12-16,네이버 애드포스트 보류 후 블로그 5개에서 점검한 항목 5가지,34,64,4,1
+https://jadonglog.com/blog/naver-upload-kit-python/,2026-12-16,네이버 블로그 붙여넣기용 원고 키트를 파이썬으로 만드는 법,32,80,4,1
+https://jadonglog.com/blog/new-post-frontmatter-generator/,2026-12-18,Astro 새 글 파일 만들기: 제목 한 줄로 슬러그·설명·order를 채우는 파이썬,47,142,5,3
+https://jadonglog.com/blog/no-analytics-four-days/,2026-12-20,방문자 수를 볼 수단이 없다: 분석 도구 없이 나흘·23편을 운영한 기록,40,123,5,4
+https://jadonglog.com/blog/no-json-ld-structured-data-yet/,2026-12-23,글 43편에 구조화 데이터(JSON-LD)가 0건 — BlogPosting 스키마를 아직 안 넣었다,55,149,5,7
+https://jadonglog.com/blog/no-node-build-portable-node/,2026-12-17,node가 없는 환경에서 Astro 사이트에 글 5편 올리기: dist를 직접 고치려던 계획을 버린 기록,58,122,5,2
+https://jadonglog.com/blog/og-twitter-preview-single-image-audit/,2026-12-21,공유 미리보기 태그 점검: 사이트맵 37개 주소가 모두 같은 og.png 한 장을 쓴다,48,150,5,6
+https://jadonglog.com/blog/post-deploy-http-check-script/,2026-12-18,배포 직후 확인 스크립트: 사이트맵에서 URL을 뽑아 전부 HTTP 200인지 검사하기,48,135,5,3
+https://jadonglog.com/blog/preflight-script-not-in-repo/,2026-12-19,발행 전 점검 스크립트가 저장소에 없는 상태: 글에만 적어 둔 코드를 다시 꺼내며,45,152,5,4
+https://jadonglog.com/blog/pubdate-date-only-utc-midnight/,2026-12-21,pubDate를 날짜만 적으면 UTC 자정이 된다: 화면·RSS·메타 태그의 시간대 비교,49,160,5,6
+https://jadonglog.com/blog/python-publish-checklist-script/,2026-12-17,발행 전 마크다운 점검 스크립트: 끊긴 내부 링크·태그·금지 표현을 파이썬 한 번에,46,124,5,3
+https://jadonglog.com/blog/rss-feed-sitemap-check-script/,2026-12-21,RSS 피드 검증 스크립트: rss.xml 항목을 사이트맵·글 파일과 대조하기,43,137,5,6
+https://jadonglog.com/blog/sitemap-snapshot-diff-script/,2026-12-19,사이트맵 스냅샷 비교 스크립트: 어제와 달라진 주소만 골라 보여 주기,38,142,5,4
+https://jadonglog.com/blog/tag-66-unique-41-once-unlinked/,2026-12-21,태그 66개 중 41개가 한 번만 쓰였다: 태그 페이지 없이 글 끝에 붙여 둔 상태,46,130,5,5
+https://jadonglog.com/blog/tag-overlap-link-suggest-script/,2026-12-22,태그 겹침으로 내부 링크 후보 찾기 스크립트: 링크 없는 쌍 34개,37,132,5,2

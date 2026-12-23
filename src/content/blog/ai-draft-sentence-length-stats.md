@@ -1,5 +1,5 @@
 ---
-title: "AI 초안 38편 문장 1,267개 길이: 중간값 40자, 100자 이상 36개"
+title: "AI 초안에서 긴 문장 찾기, 파이썬으로 1,267문장 분석하기"
 description: "12월 16~22일 발행 글 38편에서 코드 블록과 목록을 빼고 문장 1,267개의 길이를 쟀습니다. 중간값 40자, 평균 43.8자, 가장 긴 문장 148자이고 100자 이상은 36개(2.8%)였습니다. 세는 기준과 코드, 긴 문장에 몰린 괄호 목록 형태를 정리했습니다."
 pubDate: 2026-12-23
 category: "AI 도구 실험"
@@ -7,6 +7,10 @@ tags: ["AI 글쓰기", "통계", "문장 길이", "AI 도구 실험", "프롬프
 draft: false
 order: 40
 ---
+
+<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>긴 문장을 어디서 나눌까?</strong><p>‘빌드는 성공했지만 글이 보이지 않아 폴더를 확인하고 경로를 고쳤다’를 두 문장으로 나눕니다. ‘빌드는 성공했는데 글이 보이지 않았다. 배포 폴더를 확인하니 경로가 달랐다.’</p><details><summary>100자 초과와 100자 이상의 차이</summary><pre>lengths = [99, 100, 101]
+print(sum(n &gt;= 100 for n in lengths))  # 2
+print(sum(n &gt; 100 for n in lengths))   # 1</pre></details><p class="check">길이보다 관찰한 현상과 원인이 구분되는지 읽어 보세요.</p></aside>
 
 12월 22일 [AI 초안 33편 문단 499개의 첫 두 단어](/blog/ai-draft-paragraph-openers/)에서는 문단이 어떤 말로 시작하는지 봤습니다. 이번에는 문단을 이루는 문장 하나하나의 길이를 쟀습니다. [AI 초안 18편을 숫자로 세어 봤다](/blog/ai-draft-18-posts-structure-stats/)에서 글자 수와 소제목 개수를 본 것에 이어, 이번에는 문장 단위로 잘라 봤습니다.
 
@@ -146,3 +150,6 @@ print("짧은 문장 5개:", sorted(lengths)[:5])
 ## 다음에 할 것
 
 40자 중간값을 기준선으로 남겨 둡니다. 다음 발행 때는 100자 이상 문장 36개를 하나씩 열어 목록이나 표로 떼어 낼 수 있는지 보고, 일주일 뒤 같은 스크립트로 다시 세서 숫자가 어떻게 달라지는지 비교합니다. 문단 시작 어구를 다룬 [AI 초안 33편 문단 499개의 첫 두 단어](/blog/ai-draft-paragraph-openers/)와 함께, 발행 전 [마크다운 점검 스크립트](/blog/python-publish-checklist-script/)에 넣을 항목 후보로 남겨 둡니다.
+
+**이어서 해보기**  
+[상투적인 문장을 경험으로 바꾸기](/blog/ai-draft-tells-six-patterns/)

@@ -1,5 +1,5 @@
 ---
-title: "애드센스 승인 신청 전 7일째 멈춘 곳: ads.txt 0바이트, 게시자 코드 없음"
+title: "애드센스 연결 전 빈 ads.txt와 소유권 확인을 구분하는 법"
 description: "12월 16일 첫 애드센스 준비 글을 쓴 뒤 7일이 지난 12월 23일 다시 확인했습니다. ads.txt는 여전히 0바이트이고 ca-pub 코드와 광고 스크립트는 한 줄도 없습니다. 확인 명령과 게시자 ID가 오면 넣을 ads.txt 한 줄, 남은 점검 항목을 정리했습니다."
 pubDate: 2026-12-23
 category: "실패·보류 기록"
@@ -7,6 +7,8 @@ tags: ["애드센스", "ads.txt", "애드센스 승인", "보류", "블로그 �
 draft: false
 order: 41
 ---
+
+<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>사이트 연결을 확인하는 두 단계</strong><p>시크릿 창에서 내 도메인의 /ads.txt를 열어 본문이 비었는지 보세요. 그다음 애드센스 사이트 화면에서 실제로 선택한 소유권 확인 방법을 확인합니다.</p><div class="steps"><span>1. 소유권 확인 방법 선택</span><span>2. 선택한 방식 검증</span><span>3. 검토 상태 확인</span></div><p class="check">코드나 메타 태그를 이용했다면 빈 파일만 보고 확인 실패라고 결론 내리지 마세요. 아래 기록은 당시 설정입니다.</p></aside>
 
 12월 16일과 17일에 애드센스 승인을 신청하기 전에 사이트에서 확인할 것을 [애드센스 코드를 넣기 전에 사이트에서 먼저 고칠 것](/blog/adsense-before-ad-code/)에 적었습니다. 그때 이 사이트의 `ads.txt`는 0바이트 파일이었습니다. 오늘 12월 23일, 일주일이 지난 뒤에 같은 곳을 다시 확인했습니다. 바뀐 것은 없습니다.
 
@@ -79,3 +81,6 @@ grep -rnE 'ca-pub|adsbygoogle|pagead2' src/ public/ --include='*.astro' --includ
 1. 게시자 ID를 확인하는 대로 `public/ads.txt`에 위 한 줄을 쓰고 배포합니다. 배포 뒤에는 `/ads.txt`가 200인지와 본문이 0바이트가 아닌지 함께 봅니다.
 2. 같은 ID로 게시자 코드를 `BaseLayout.astro`의 `<head>`에 넣고 다시 빌드합니다. [pubDate를 날짜만 적으면 UTC 자정이 된다](/blog/pubdate-date-only-utc-midnight/)에서 본 것처럼 날짜 표시가 시간대에 따라 달라지므로, 배포 뒤 [로컬 빌드와 라이브 HTML 비교 스크립트](/blog/dist-live-diff-script/)로 차이도 확인합니다.
 3. 승인 신청을 넣기 전에 [애드센스 '가치 없는 콘텐츠' 거절 피하기](/blog/adsense-low-value-content-checklist/)의 글 구조 4가지와 [매일 5편 발행 7일째 중간 점검](/blog/daily-five-posts-day7-review/)의 숫자를 다시 봅니다.
+
+**이어서 해보기**  
+[검토 요청 전 방문자 화면 점검](/blog/adsense-before-ad-code/)

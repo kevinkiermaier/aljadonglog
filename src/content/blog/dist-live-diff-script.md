@@ -8,6 +8,8 @@ draft: false
 order: 36
 ---
 
+<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>비교기가 제대로 작동하는지 시험하기</strong><p>테스트용 HTML 두 개를 준비합니다. 첫 번째는 제목 끝에 공백만 넣고 두 번째는 제목의 금액을 바꿉니다.</p><div class="steps"><span>1. 공백만 변경</span><span>2. 실제 값 변경</span><span>3. 두 결과 비교</span></div><p class="check">공백 정규화를 켰을 때 금액 변경까지 사라지지 않는지 확인하세요. HTML 전체와 본문 비교를 나눠 볼 수 있습니다.</p></aside>
+
 [배포 직후 확인 스크립트](/blog/post-deploy-http-check-script/)는 사이트맵 주소가 HTTP 200을 돌려주는지 보고, [사이트맵 스냅샷 비교 스크립트](/blog/sitemap-snapshot-diff-script/)는 어제와 달라진 주소를 봅니다. 둘 다 "주소가 있느냐"를 보지, 라이브 페이지 내용이 내가 빌드한 파일과 같은지는 보지 않습니다.
 
 12월 22일 아침에 그 빈칸이 드러났습니다. 라이브 사이트에는 저장소 기준 빌드에 없는 `/about/` 페이지가 있었고, 모든 페이지의 상·하단에 `소개` 링크가 붙어 있었습니다. 200을 돌려주는 주소가 43개여도 내용은 저장소와 달랐던 것입니다. [라이브에만 되살아난 소개 페이지](/blog/about-page-live-only-mismatch/)에 그날의 상황을 적었고, 오늘 그 차이를 찾는 `dist_live_diff.py`를 만들어 돌렸습니다.
@@ -130,3 +132,6 @@ for line, n in diff_lines.most_common(8):
 ## 다음에 할 것
 
 오늘 배포 뒤에 같은 스크립트를 다시 돌려 `같음 48 · 다름 0 · 로컬 없음 0`이 나오는지 확인합니다. 그리고 다음 정기 배포 전에는 이 스크립트를 먼저 돌려, 라이브에 저장소 밖의 변경이 생겼는지 보는 순서로 루틴에 넣습니다. 스크립트 파일을 저장소 `scripts/`로 옮기는 일은 [발행 전 점검 스크립트가 저장소에 없는 상태](/blog/preflight-script-not-in-repo/)와 함께 미뤄 두었습니다.
+
+**이어서 해보기**  
+[소개 페이지가 서로 다를 때](/blog/about-page-live-only-mismatch/)

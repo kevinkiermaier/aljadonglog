@@ -8,6 +8,11 @@ draft: false
 order: 30
 ---
 
+<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>설명문을 줄일 때 남길 정보</strong><p>‘오늘 알아볼 내용은’처럼 없어도 뜻이 통하는 말을 먼저 지웁니다. 남은 문장에 대상, 조건, 독자가 받는 결과가 있는지 보세요.</p><div class="steps"><span>1. 대상</span><span>2. 조건</span><span>3. 기대 결과</span></div><p class="check">예시로 ‘맥에서 파이썬으로 발행 전 누락 이미지를 찾고 파일명을 출력합니다’는 작업 환경과 결과가 모두 보입니다.</p></aside>
+
+**2026년 12월 24일 비교 자료**  
+[자동로그 43편 측정표 내려받기(CSV)](/audit-20261224.csv)에서 글 주소별 제목 길이, 설명 길이, 태그 수와 본문 링크 수를 비교할 수 있습니다. 글자 수는 공백을 포함하며 링크 수는 코드 예시를 제외한 본문 마크다운에서 다른 글로 가는 주소를 중복 없이 센 값입니다. 아래 원래 기록은 발행 당시의 표본입니다.
+
 12월 19일 [AI 초안 18편을 숫자로 세어 봤다](/blog/ai-draft-18-posts-structure-stats/)에서는 본문(글자 수, 소제목, 표)을 셌고, 12월 20일 [AI 초안 23편의 '근거' 표시](/blog/ai-draft-evidence-labels-audit/)에서는 근거를 밝히는 문장을 셌습니다. 오늘은 프론트매터의 **제목과 설명 길이**만 셌습니다. 이 두 값은 홈 카드와 검색 결과 스니펫에 그대로 나옵니다.
 
 근거는 세 가지입니다.
@@ -28,7 +33,7 @@ order: 30
 - 최소 36자는 [내부 링크 역방향 세기 스크립트](/blog/inbound-internal-link-audit-script/), 최대 59자는 [Cloudflare Workers 정적 자산 URL 규칙](/blog/cloudflare-static-assets-url-rules/)과 [Astro 블로그를 Cloudflare에 올리다 막힌 3곳](/blog/astro-cloudflare-deploy-3-blocks/)입니다.
 - 평균 47.8자, 중앙값 46.5자입니다.
 - 60자를 넘는 제목은 0편이라 `new_post.py`의 제목 경고가 한 번도 울리지 않은 상태입니다.
-- 28편 중 25편(89%)에 콜론(`:`)이 들어 있습니다. "주제: 부제" 형태입니다. 콜론이 없는 3편은 [월 목표 수익 역산 계산기](/blog/adsense-revenue-reverse-calculator/), [Astro 블로그 로컬 Wrangler 배포에서 GitHub 자동 배포로 갈아타는 구조와 체크포인트](/blog/cloudflare-workers-github-auto-deploy/), [네이버 블로그 5개 애드포스트 전부 보류, 원인 5가지를 점검한 기록](/blog/naver-adpost-hold-5-blogs/)입니다.
+- 28편 중 25편(89%)에 콜론(`:`)이 들어 있습니다. "주제: 부제" 형태입니다. 콜론이 없는 3편은 [월 목표 수익 역산 계산기](/blog/adsense-revenue-reverse-calculator/), [Astro 블로그 로컬 Wrangler 배포에서 GitHub 자동 배포로 갈아타는 구조와 체크포인트](/blog/cloudflare-workers-github-auto-deploy/), [네이버 애드포스트 보류 후 블로그 5개에서 점검한 항목 5가지](/blog/naver-adpost-hold-5-blogs/)입니다.
 
 ## 설명 28개: 67~170자, 기준을 벗어난 글 3편
 
@@ -48,7 +53,7 @@ order: 30
 | 글 | 길이 | 어긋난 쪽 |
 | --- | --- | --- |
 | [Astro 블로그를 Cloudflare에 올리다 막힌 3곳](/blog/astro-cloudflare-deploy-3-blocks/) | 75자 | 80자 미만 |
-| [네이버 블로그 5개 애드포스트 전부 보류](/blog/naver-adpost-hold-5-blogs/) | 67자 | 80자 미만 |
+| [네이버 블로그 애드포스트 보류 기록](/blog/naver-adpost-hold-5-blogs/) | 67자 | 80자 미만 |
 | [Astro 블로그 로컬 Wrangler 배포에서 GitHub 자동 배포로](/blog/cloudflare-workers-github-auto-deploy/) | 170자 | 160자 초과 |
 
 세 편 모두 12월 16일 첫날 글입니다. `new_post.py`가 생긴 것은 12월 18일([새 글 파일 만들기 스크립트](/blog/new-post-frontmatter-generator/))이라, 첫날 8편에는 길이 경고가 붙지 않았습니다. 12월 17~20일에 쓴 20편은 전부 80~160자 안에 있습니다(최소 115자, 최대 159자).
@@ -63,3 +68,6 @@ order: 30
 ## 오늘 5편을 더한 33편에서는
 
 오늘 쓴 5편도 제목 60자 이하, 설명 80~160자 기준을 지켰습니다. 그래서 33편 기준으로도 제목 위반은 0편, 설명 위반은 여전히 첫날 글 3편입니다. 33편 전체로 보면 제목은 36~59자(평균 47.7자, 중앙값 47자), 설명은 67~170자(평균 131.7자, 중앙값 134자)입니다. 제목·설명 길이는 작성을 맡은 AI가 [프롬프트 컨텍스트](/blog/ai-prompt-context-four-inputs/)의 분량 지시를 얼마나 지켰는지 보는 값이기도 한데, 본문 분량과 달리 이 둘은 경고 기준에 잘 맞춰 나옵니다.
+
+**이어서 해보기**  
+[제목에서 구두점을 빼도 뜻이 통할까?](/blog/ai-draft-title-colon-pattern/)

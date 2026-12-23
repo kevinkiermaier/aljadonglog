@@ -8,6 +8,8 @@ draft: false
 order: 14
 ---
 
+<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>발행 전 검사가 막아야 할 실수</strong><p>작업 사본에서 표지 이미지의 파일명 한 글자만 바꾸고 검사를 돌려 보세요.</p><p class="check">어떤 글의 어떤 경로가 잘못됐는지 보여 주는지 확인하고 원래 이름으로 되돌린 뒤 다시 검사합니다.</p></aside>
+
 하루에 글 5편을 올리기 시작하면 사고는 대개 글 내용이 아니라 **파일 이름과 날짜**에서 납니다. 12월 16일과 17일에 각각 5편을 올려 13편이 됐고, 12월 18일에 5편을 더해 18편이 됩니다. 세 번 반복하면서 같은 실수를 두 번 했고, 그때마다 빌드가 알려 주지 않아서 직접 찾아야 했습니다.
 
 이 글은 매일 5편을 올리는 루틴에서 **글을 쓰기 전에 먼저 보는 점검 6가지**를 정리한 것입니다. 근거는 이 저장소의 설정 파일(`src/content.config.ts`, `src/lib/posts.ts`, `src/lib/categories.ts`)과 12월 16~17일에 실제로 겪은 일입니다. 사이트 구조는 이 블로그와 같고, Astro의 콘텐츠 컬렉션을 쓰는 사이트라면 점검 항목도 거의 같습니다.
@@ -113,7 +115,7 @@ grep -h '^category:' src/content/blog/*.md | sort | uniq -c
 | make-vs-n8n-vs-python-automation | AI 도구 실험 | 자동화 도구 선택 |
 | ai-draft-tells-six-patterns | AI 도구 실험 | 초안 문장 패턴 |
 | adsense-low-value-content-checklist | 실패·보류 기록 | 가치 없는 콘텐츠 거절 |
-| naver-adpost-hold-5-blogs | 실패·보류 기록 | 애드포스트 5개 보류 |
+| naver-adpost-hold-5-blogs | 실패·보류 기록 | 애드포스트 보류 점검 |
 | no-node-build-portable-node | 실패·보류 기록 | node 없는 환경의 빌드 |
 | naver-upload-kit-python | 자동화 스크립트 | 붙여넣기용 업로드 키트 |
 | adsense-revenue-reverse-calculator | 자동화 스크립트 | 목표 수익 역산 |
@@ -147,3 +149,6 @@ curl -s https://jadonglog.com/ | grep -oE '글 <strong>[0-9]+편|20[0-9]{2}년 [
 글 수가 18편이 아니면 슬러그 중복이나 `draft: true`를 먼저 의심합니다. `draft`는 스키마 기본값이 `false`라서, 값을 아예 빼면 발행됩니다. 초안으로 두려던 글이 목록에 올라오는 쪽이 더 흔한 사고입니다.
 
 아직 확인하지 못한 것은 이 루틴이 검색 결과에 어떤 영향을 주는지입니다. 하루 5편이라는 속도가 색인에 도움이 되는지 해가 되는지는 Search Console에 데이터가 쌓여야 판단할 수 있고, 지금은 제출한 지 하루이틀 지난 상태입니다. 그 결과는 [사이트맵 제출과 색인 확인 순서](/blog/gsc-sitemap-first-indexing/)에 이어서 적을 예정입니다.
+
+**이어서 해보기**  
+[발행 체크리스트의 최소 테스트](/blog/python-publish-checklist-script/)

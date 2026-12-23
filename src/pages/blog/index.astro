@@ -16,6 +16,7 @@ const posts = await getPublishedPosts();
       <p class="page-eyebrow">ALL POSTS</p>
       <h1>전체 글</h1>
       <p>AI 도구로 블로그를 운영하며 직접 해 보고, 막히고, 고친 기록을 모두 모았습니다.</p>
+      <nav aria-label="처음 읽는 분을 위한 추천 글" class="cat-pills" style="margin-bottom:18px"><a class="cat-pill" href="/blog/adsense-low-value-content-checklist/">AI 초안 점검</a><a class="cat-pill" href="/blog/adsense-revenue-reverse-calculator/">목표 수익 계산기</a><a class="cat-pill" href="/blog/astro-cloudflare-deploy-3-blocks/">첫 배포 문제 해결</a><a class="cat-pill" href="/blog/gsc-sitemap-first-indexing/">검색 색인 확인</a></nav>
       <div class="cat-pills">
         <a class="cat-pill" href="/category/" aria-current="page">전체 ({posts.length})</a>
         {

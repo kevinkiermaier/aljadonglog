@@ -8,6 +8,11 @@ draft: false
 order: 33
 ---
 
+<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>RSS에 빠진 글 찾기</strong><p>가장 최근에 공개한 글 한 편의 주소를 복사합니다. RSS의 항목 링크와 사이트맵의 loc에서 같은 주소를 찾아보세요.</p><div class="steps"><span>1. 최근 글 주소</span><span>2. RSS 항목</span><span>3. 사이트맵 loc</span></div><p class="check">RSS가 최근 글만 담는다면 전체 개수 차이보다 최신 글의 누락을 먼저 조사하세요.</p></aside>
+
+**2026년 12월 24일 비교 자료**  
+[자동로그 43편 측정표 내려받기(CSV)](/audit-20261224.csv)에서 글 주소별 제목 길이, 설명 길이, 태그 수와 본문 링크 수를 비교할 수 있습니다. 글자 수는 공백을 포함하며 링크 수는 코드 예시를 제외한 본문 마크다운에서 다른 글로 가는 주소를 중복 없이 센 값입니다. 아래 원래 기록은 발행 당시의 표본입니다.
+
 배포 확인 스크립트는 계속 늘었는데 `/rss.xml`을 확인하는 스크립트만 없었습니다. [배포 직후 확인 스크립트](/blog/post-deploy-http-check-script/)는 사이트맵 주소의 HTTP 200을 보고, [사이트맵 스냅샷 비교 스크립트](/blog/sitemap-snapshot-diff-script/)는 어제와 달라진 주소를 보고, [내부 링크 역방향 세기 스크립트](/blog/inbound-internal-link-audit-script/)는 글 사이 링크를 셉니다. RSS는 피드 리더와 외부 서비스가 이 블로그를 읽는 통로라, 글이 늘고 피드에서 빠져도 지금까지는 알 방법이 없었습니다.
 
 오늘 `rss_check.py`를 만들어 라이브 피드와 빌드 결과물에 각각 돌렸습니다.
@@ -134,3 +139,6 @@ RSS에만 있는 주소 0개: []
 ## 다음에 할 것
 
 배포 확인 다음 순서로 이 스크립트를 넣습니다. 오늘 28편과 33편 모두 차이가 0이라 지금은 빠진 글이 없습니다. 스크립트 파일을 `scripts/`로 옮기는 일은 [발행 전 점검 스크립트가 저장소에 없는 상태](/blog/preflight-script-not-in-repo/)와 함께 미뤄 두었습니다.
+
+**이어서 해보기**  
+[삭제 탐지를 시험할 세 주소](/blog/sitemap-snapshot-diff-script/)

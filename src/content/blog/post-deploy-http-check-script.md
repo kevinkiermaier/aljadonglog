@@ -8,6 +8,8 @@ draft: false
 order: 17
 ---
 
+<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>200 응답이 진짜 글인지 확인하기</strong><p>실제 글 주소와 존재하지 않는 예시 경로를 각각 검사합니다. 응답 코드와 화면의 첫 제목을 함께 저장하세요.</p><div class="steps"><span>1. HTTP 응답</span><span>2. 페이지 제목</span><span>3. 예상 문장</span></div><p class="check">두 주소가 같은 홈페이지를 보여 준다면 상태 코드만으로 성공 처리하지 마세요.</p></aside>
+
 배포하고 나서 하는 확인이 매번 같습니다. 홈을 열고, 오늘 쓴 글 다섯 개를 차례로 열고, 응답 코드를 봅니다. 문제는 **그 다섯 개만 본다**는 점입니다. 13편 중 나머지 8편이 오늘 배포로 깨졌는지는 확인하지 않습니다. 카테고리 페이지와 개인정보처리방침도 마찬가지입니다.
 
 빌드가 성공했다는 것과 사이트의 모든 주소가 살아 있다는 것은 다른 이야기입니다. 그래서 확인 대상을 손으로 고르지 않고 **사이트맵에서 뽑기로** 했습니다. 사이트맵은 사이트가 스스로 "이 주소들이 내 페이지"라고 선언한 목록이라, 손으로 만든 체크리스트보다 빠뜨릴 위험이 적습니다.
@@ -104,7 +106,7 @@ if __name__ == "__main__":
 200  /blog/cloudflare-workers-github-auto-deploy/    Astro 블로그 로컬 Wrangler 배포에서
 200  /blog/gsc-sitemap-first-indexing/    Search Console 사이트맵 제출부터 첫 색인 확인까지
 200  /blog/make-vs-n8n-vs-python-automation/    블로그 자동화 Make vs n8n vs 파이썬
-200  /blog/naver-adpost-hold-5-blogs/    네이버 블로그 5개 애드포스트 전부 보류
+200  /blog/naver-adpost-hold-5-blogs/    네이버 블로그 애드포스트 보류 기록
 200  /blog/naver-upload-kit-python/    네이버 블로그 자동 발행 대신 만든 업로드 키트
 200  /blog/no-node-build-portable-node/    node가 없는 환경에서 Astro 사이트에 글 5편 올리기
 200  /blog/python-publish-checklist-script/    발행 전 마크다운 점검 스크립트
@@ -147,3 +149,6 @@ curl -sI https://jadonglog.com/blog/gsc-sitemap-first-indexing | head -3
 - 색인 생성 여부 — 이건 [Search Console 쪽 절차](/blog/gsc-sitemap-first-indexing/)입니다
 
 배포 후 30초면 끝나는 확인이라, 이제는 발행 루틴에 넣어 두고 결과만 봅니다. 실패가 하나라도 있으면 종료 코드가 1이라서 다음에 자동 배포를 붙일 때 그 단계 뒤에 그대로 이어 붙일 수 있습니다.
+
+**이어서 해보기**  
+[끝 슬래시가 다른 주소 확인하기](/blog/cloudflare-static-assets-url-rules/)

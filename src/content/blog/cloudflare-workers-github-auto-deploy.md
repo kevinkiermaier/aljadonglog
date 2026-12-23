@@ -8,6 +8,8 @@ draft: false
 order: 4
 ---
 
+<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>자동 배포의 경계를 정하기</strong><p>실제 서비스와 분리한 미리보기에서 제목 한 줄만 수정합니다. 커밋과 빌드 로그, 미리보기 제목을 차례로 맞춰 보세요.</p><p class="check">각 단계가 같은 변경을 가리킬 때만 운영 배포 대상으로 판단합니다.</p></aside>
+
 이 블로그는 Astro로 만든 정적 사이트를 Cloudflare Workers의 정적 자산 기능으로 올립니다. 처음에는 제 컴퓨터에서 `npx wrangler deploy`를 직접 실행해 배포했습니다. 글이 3편일 때는 그걸로 충분했습니다. 문제는 글을 쓰는 일과 배포하는 일이 분리되어 있다는 점이었습니다.
 
 이 글은 수동 배포에서 GitHub 연동 자동 배포로 옮길 때의 구조와, 공식 문서를 읽으면서 정리한 체크포인트입니다. 배포 자체에서 막혔던 기록은 [Astro 블로그를 Cloudflare에 올리다 막힌 3곳](/blog/astro-cloudflare-deploy-3-blocks/)에 따로 있습니다. 그 글의 마지막 상태(로컬 `wrangler deploy` 성공)에서 이어지는 내용입니다.
@@ -162,3 +164,6 @@ done
 - 브랜치·미리보기: <https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/>
 - 빌드 한도: <https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/>
 - 모두 2026년 12월 16일 확인.
+
+**이어서 해보기**  
+[자동 배포가 멈춘 지점 찾기](/blog/github-actions-workflow-not-committed/)
