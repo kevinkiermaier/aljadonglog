@@ -1,10 +1,26 @@
+import { statSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
+
+import { selectPublished } from './publication.mjs';
+import existingIds from './published-20261226.json';
+import reviews from './reviews.json';
 
 export type Post = CollectionEntry<'blog'>;
 
 /** 발행된 글만. 날짜 내림차순, 같은 날짜는 order 오름차순. */
 export async function getPublishedPosts(): Promise<Post[]> {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts: Post[] = selectPublished(await getCollection('blog'), existingIds, reviews);
+  const assets = resolve('public') + sep;
+  for (const post of posts) {
+    const review = (reviews as Record<string, { visual: string; material: string }>)[post.id];
+    if (!review) continue;
+    for (const url of [review.visual, review.material]) {
+      const path = resolve(assets, '.' + url);
+      const file = path.startsWith(assets) && statSync(path, { throwIfNoEntry: false });
+      if (!file || !file.isFile() || !file.size) throw new Error('Missing practice asset: ' + url);
+    }
+  }
   return posts.sort((a, b) => {
     const diff = b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
     if (diff !== 0) return diff;
