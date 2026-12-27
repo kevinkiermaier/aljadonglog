@@ -1,1 +1,8 @@
-{}
+{
+  "reconcile-split-payments": {
+    "result": "파이썬으로 가상 주문 4건과 입금 5건을 대조하니 일치 1건과 확인할 항목 4건이 나왔습니다.",
+    "source": "https://docs.python.org/3/library/csv.html",
+    "visual": "/examples/reconcile-split-payments/result.svg",
+    "material": "/examples/reconcile-split-payments/practice.zip"
+  }
+}
