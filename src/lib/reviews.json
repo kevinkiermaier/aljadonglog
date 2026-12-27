@@ -4,5 +4,17 @@
     "source": "https://docs.python.org/3/library/csv.html",
     "visual": "/examples/reconcile-split-payments/result.svg",
     "material": "/examples/reconcile-split-payments/practice.zip"
+  },
+  "stock-order-packs": {
+    "result": "가상 품목 4개를 계산하니 BOX는 3묶음, TAG는 2묶음이 필요했고 BAG와 CUP은 추가 발주가 없었습니다.",
+    "source": "https://docs.python.org/3/library/csv.html",
+    "visual": "/examples/stock-order-packs/result.svg",
+    "material": "/examples/stock-order-packs/practice.zip"
+  },
+  "sort-receipts-by-month": {
+    "result": "가상 영수증 4개 중 3개만 복사 대상이 됐고, 11월 31일로 적힌 파일 하나는 보류됐습니다.",
+    "source": "https://docs.python.org/3/library/datetime.html",
+    "visual": "/examples/sort-receipts-by-month/result.svg",
+    "material": "/examples/sort-receipts-by-month/practice.zip"
   }
 }
