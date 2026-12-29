@@ -34,5 +34,23 @@
     "source": "https://docs.python.org/3/library/decimal.html",
     "visual": "/examples/quote-rounding/result.svg",
     "material": "/examples/quote-rounding/practice.zip"
+  },
+  "ticket-gaps": {
+    "result": "101~105번 접수표를 다섯 번 읽은 가상 기록에서 103번 누락과 102번 두 번 등록을 찾았습니다.",
+    "source": "https://docs.python.org/3/library/collections.html",
+    "visual": "/examples/ticket-gaps/result.svg",
+    "material": "/examples/ticket-gaps/practice.zip"
+  },
+  "desk-rotation": {
+    "result": "가상 요청 다섯 건을 순서대로 나누니 A 창구에 Q1·Q3·Q5, B 창구에 Q2·Q4가 배정됐습니다.",
+    "source": "https://docs.python.org/3/library/itertools.html",
+    "visual": "/examples/desk-rotation/result.svg",
+    "material": "/examples/desk-rotation/practice.zip"
+  },
+  "survey-count": {
+    "result": "가상 설문지 5장 중 미선택 1장을 분리하니 오전은 유효 응답 4건 중 3건이었습니다.",
+    "source": "https://docs.python.org/3/library/csv.html",
+    "visual": "/examples/survey-count/result.svg",
+    "material": "/examples/survey-count/practice.zip"
   }
 }
