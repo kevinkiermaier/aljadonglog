@@ -52,5 +52,23 @@
     "source": "https://docs.python.org/3/library/csv.html",
     "visual": "/examples/survey-count/result.svg",
     "material": "/examples/survey-count/practice.zip"
+  },
+  "brief-changes": {
+    "result": "가상 행사 안내문 두 판을 비교해 시작 시각이 10시에서 11시로 바뀌고 준비물 한 줄이 추가된 것을 찾았습니다.",
+    "source": "https://docs.python.org/3/library/difflib.html#difflib.unified_diff",
+    "visual": "/examples/brief-changes/result.svg",
+    "material": "/examples/brief-changes/practice.zip"
+  },
+  "service-median": {
+    "result": "가상 문의 다섯 건의 처리 시간 4분, 5분, 6분, 7분, 58분을 넣으니 평균은 16분, 중앙값은 6분이었습니다.",
+    "source": "https://docs.python.org/3/library/statistics.html#statistics.median",
+    "visual": "/examples/service-median/result.svg",
+    "material": "/examples/service-median/practice.zip"
+  },
+  "shelf-labels": {
+    "result": "가상 라벨 문구 두 개를 12칸으로 줄바꿈하니 첫 라벨은 두 줄, 두 번째 라벨은 세 줄이 필요했습니다.",
+    "source": "https://docs.python.org/3/library/textwrap.html#textwrap.wrap",
+    "visual": "/examples/shelf-labels/result.svg",
+    "material": "/examples/shelf-labels/practice.zip"
   }
 }
