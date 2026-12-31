@@ -70,5 +70,23 @@
     "source": "https://docs.python.org/3/library/textwrap.html#textwrap.wrap",
     "visual": "/examples/shelf-labels/result.svg",
     "material": "/examples/shelf-labels/practice.zip"
+  },
+  "shift-duration": {
+    "result": "야간 작업 기록에 12월 31일 23시 40분과 다음 해 1월 1일 0시 25분을 넣자 45분이 나왔습니다.",
+    "source": "https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime",
+    "visual": "/examples/shift-duration/result.svg",
+    "material": "/examples/shift-duration/practice.zip"
+  },
+  "batch-cards": {
+    "result": "행사 명찰 코드 A1부터 A7까지 7개를 세 칸씩 묶자 세 번째 줄에는 A7 한 장과 빈칸 두 개가 남았습니다.",
+    "source": "https://docs.python.org/3/library/itertools.html#itertools.batched",
+    "visual": "/examples/batch-cards/result.svg",
+    "material": "/examples/batch-cards/practice.zip"
+  },
+  "file-quota": {
+    "result": "가상 첨부파일 600바이트와 500바이트를 합산하니 연습 한도 1,000바이트보다 100바이트 컸습니다.",
+    "source": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.stat",
+    "visual": "/examples/file-quota/result.svg",
+    "material": "/examples/file-quota/practice.zip"
   }
 }
