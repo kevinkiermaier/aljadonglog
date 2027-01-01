@@ -88,5 +88,23 @@
     "source": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.stat",
     "visual": "/examples/file-quota/result.svg",
     "material": "/examples/file-quota/practice.zip"
+  },
+  "kit-parts": {
+    "result": "키트 한 세트에 A 두 개와 B, C가 하나씩 필요한데 A A A C를 넣자 B 한 개 부족, A 한 개 초과로 나왔습니다.",
+    "source": "https://docs.python.org/3/library/collections.html#collections.Counter",
+    "visual": "/examples/kit-parts/result.svg",
+    "material": "/examples/kit-parts/practice.zip"
+  },
+  "month-cutoff": {
+    "result": "매달 31일에 청구하되 짧은 달은 말일에 마감하는 조건으로 2027년 2월을 넣으니 2027-02-28이 출력됐습니다.",
+    "source": "https://docs.python.org/3/library/calendar.html#calendar.monthrange",
+    "visual": "/examples/month-cutoff/result.svg",
+    "material": "/examples/month-cutoff/practice.zip"
+  },
+  "print-ratio": {
+    "result": "원본 120×80mm를 180×124mm로 바꾼 시안에서 가로는 3/2배, 세로는 31/20배로 비율 불일치가 나왔습니다.",
+    "source": "https://docs.python.org/3/library/fractions.html#fractions.Fraction",
+    "visual": "/examples/print-ratio/result.svg",
+    "material": "/examples/print-ratio/practice.zip"
   }
 }
