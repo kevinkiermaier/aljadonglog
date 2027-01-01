@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 528" width="720" height="528" role="img" aria-label="날짜 계산 4종 실행 결과">
+<style>text{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}</style>
+<rect width="720" height="528" rx="18" fill="#f7faf9"/>
+<text x="36" y="52" font-size="26" font-weight="800" fill="#0f2a27">날짜 계산 4종 실행 결과</text>
+<text x="36" y="84" font-size="16" fill="#4b5f5c">date_check.py 2026-12-28 2027-02 · 가상 자료 · Python 3.15.3</text>
+<rect x="28" y="110" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="141" font-size="17" font-weight="700" fill="#0f2a27">갱신: P · Q · R (기준일 12/28, 7일 이내)</text>
+<text x="672" y="141" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">-1일 지남 · 오늘 마감 · 7일 검토</text>
+<rect x="28" y="168" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="199" font-size="17" font-weight="700" fill="#0f2a27">청구: 31일·30일 약정의 2027년 2월</text>
+<text x="672" y="199" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">2027-02-28로 당김</text>
+<rect x="28" y="226" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="257" font-size="17" font-weight="700" fill="#0f2a27">근무: 12/31 23:40 → 1/1 00:25</text>
+<text x="672" y="257" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">45분</text>
+<rect x="28" y="284" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="315" font-size="17" font-weight="700" fill="#0f2a27">근무: 종료가 시작보다 빠른 W3</text>
+<text x="672" y="315" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">원본 확인으로 분리</text>
+<rect x="28" y="342" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="373" font-size="17" font-weight="700" fill="#0f2a27">영수증: 2026-11-31_cafe.txt</text>
+<text x="672" y="373" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">없는 날짜 → 보류</text>
+<rect x="28" y="400" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="431" font-size="17" font-weight="700" fill="#0f2a27">영수증: scan_0012.txt</text>
+<text x="672" y="431" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">날짜 없음 → 보류</text>
+<text x="36" y="500" font-size="14" fill="#5b6b68">기준일을 인수로 고정하면 언제 실행해도 같은 결과를 재현할 수 있습니다.</text>
+</svg>

@@ -57,12 +57,14 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
         </nav>
 
         <span class="chip" data-cat={catSlug}>{post.data.category}</span>
+        {post.data.series && <p class="series-label"><a href="/category/scripts/">{post.data.series}</a></p>}
         <h1>{post.data.title}</h1>
 
         <div class="post-meta">
           <a class="author" href="/about/">케빈</a>
           <span class="card-dot" aria-hidden="true"></span>
           <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+          {post.data.updated && (<><span class="card-dot" aria-hidden="true"></span><span>고침 <time datetime={isoDate(post.data.updated)}>{formatDate(post.data.updated)}</time></span></>)}
           <span class="card-dot" aria-hidden="true"></span>
           <span>{minutes}분 읽기</span>
         </div>
@@ -89,8 +91,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
           )
         }
         <p class="post-note">
-          이 글은 운영자가 직접 해 본 과정을 기록한 것입니다. 도구 버전이나 정책이 바뀌면 결과가
-          달라질 수 있습니다. · <a href={categoryHref(post.data.category)}>{post.data.category}</a> 글 더 보기
+          도구 버전이나 정책이 바뀌면 결과가 달라질 수 있습니다. 틀린 내용은 <a href="/contact/">문의</a>로 알려 주세요. · <a href={categoryHref(post.data.category)}>{post.data.category}</a> 글 더 보기
         </p>
 
         <nav class="post-nav" aria-label="이전·다음 글">

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 528" width="720" height="528" role="img" aria-label="주문 마감 전 대조 3종 실행 결과">
+<style>text{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}</style>
+<rect width="720" height="528" rx="18" fill="#f7faf9"/>
+<text x="36" y="52" font-size="26" font-weight="800" fill="#0f2a27">주문 마감 전 대조 3종 실행 결과</text>
+<text x="36" y="84" font-size="16" fill="#4b5f5c">order_check.py · 가상 자료 · Python 3.15.3 · 2027-01-01</text>
+<rect x="28" y="110" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="141" font-size="17" font-weight="700" fill="#0f2a27">입금: A01 분할 입금 1만+2만</text>
+<text x="672" y="141" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">30,000원 일치</text>
+<rect x="28" y="168" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="199" font-size="17" font-weight="700" fill="#0f2a27">입금: A02 · A03 · A04 · A99</text>
+<text x="672" y="199" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">부족 4천 · 미입금 · 초과 2천 · 주문없음</text>
+<rect x="28" y="226" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="257" font-size="17" font-weight="700" fill="#0f2a27">발주: BOX 부족 13개, 6개 묶음</text>
+<text x="672" y="257" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">3묶음 18개</text>
+<rect x="28" y="284" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="315" font-size="17" font-weight="700" fill="#0f2a27">발주: TAG 부족 10개, 5개 묶음</text>
+<text x="672" y="315" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">2묶음 10개</text>
+<rect x="28" y="342" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="373" font-size="17" font-weight="700" fill="#0f2a27">검수: BX1 (A A C)</text>
+<text x="672" y="373" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">B 부족</text>
+<rect x="28" y="400" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="431" font-size="17" font-weight="700" fill="#0f2a27">검수: BX3 (A A A C, 개수는 4개로 같음)</text>
+<text x="672" y="431" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">B 부족 / A 초과</text>
+<text x="36" y="500" font-size="14" fill="#5b6b68">모든 숫자는 가상 자료입니다. 결과는 확인 목록일 뿐 환불·발주를 실행하지 않습니다.</text>
+</svg>

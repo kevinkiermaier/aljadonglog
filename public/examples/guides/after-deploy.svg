@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 528" width="720" height="528" role="img" aria-label="가상 사이트 배포 후 점검 결과">
+<style>text{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}</style>
+<rect width="720" height="528" rx="18" fill="#f7faf9"/>
+<text x="36" y="52" font-size="26" font-weight="800" fill="#0f2a27">가상 사이트 배포 후 점검 결과</text>
+<text x="36" y="84" font-size="16" fill="#4b5f5c">after_deploy.py · 로컬 서버 · Python 3.15.3 · 2027-01-01</text>
+<rect x="28" y="110" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="141" font-size="17" font-weight="700" fill="#0f2a27">200인데 &lt;title&gt; 없는 페이지</text>
+<text x="672" y="141" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">c-post</text>
+<rect x="28" y="168" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="199" font-size="17" font-weight="700" fill="#0f2a27">사이트맵에 있는데 404</text>
+<text x="672" y="199" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">d-post</text>
+<rect x="28" y="226" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="257" font-size="17" font-weight="700" fill="#0f2a27">지난 목록에서 사라졌고 연결 없음</text>
+<text x="672" y="257" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">old-post → 404</text>
+<rect x="28" y="284" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="315" font-size="17" font-weight="700" fill="#0f2a27">사라졌지만 새 주소로 연결됨</text>
+<text x="672" y="315" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">b-post → b-post/ (정상)</text>
+<rect x="28" y="342" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="373" font-size="17" font-weight="700" fill="#0f2a27">RSS에만 있는 주소</text>
+<text x="672" y="373" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">e-post</text>
+<rect x="28" y="400" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="431" font-size="17" font-weight="700" fill="#0f2a27">종료 코드</text>
+<text x="672" y="431" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">1 (문제 4건)</text>
+<text x="36" y="500" font-size="14" fill="#5b6b68">상태 코드만 봤다면 c-post는 통과했을 것입니다.</text>
+</svg>

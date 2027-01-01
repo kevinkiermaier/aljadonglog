@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 532" width="720" height="532" role="img" aria-label="글 10편 API 생성 비용 (공식 단가 계산)">
+<style>text{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}</style>
+<rect width="720" height="532" rx="18" fill="#f7faf9"/>
+<text x="36" y="52" font-size="26" font-weight="800" fill="#0f2a27">글 10편 API 생성 비용 (공식 단가 계산)</text>
+<text x="36" y="84" font-size="16" fill="#4b5f5c">입력 100,000토큰 + 출력 40,000토큰 · 2027-01-01 단가 재확인</text>
+<text x="236" y="134" font-size="16" text-anchor="end" fill="#0f2a27">Claude Haiku 5.5</text>
+<rect x="250" y="118" width="4.4" height="24" rx="6" fill="#0f766e"/>
+<text x="264.4" y="136" font-size="16" font-weight="700" fill="#0f2a27">$0.03</text>
+<text x="236" y="178" font-size="16" text-anchor="end" fill="#0f2a27">GPT-6 Luna</text>
+<rect x="250" y="162" width="4.4" height="24" rx="6" fill="#0f766e"/>
+<text x="264.4" y="180" font-size="16" font-weight="700" fill="#0f2a27">$0.03</text>
+<text x="236" y="222" font-size="16" text-anchor="end" fill="#0f2a27">GPT-6.1 Terra</text>
+<rect x="250" y="206" width="43.8" height="24" rx="6" fill="#0f766e"/>
+<text x="303.8" y="224" font-size="16" font-weight="700" fill="#0f2a27">$0.30</text>
+<text x="236" y="266" font-size="16" text-anchor="end" fill="#0f2a27">Claude Sonnet 5.6</text>
+<rect x="250" y="250" width="87.5" height="24" rx="6" fill="#0f766e"/>
+<text x="347.5" y="268" font-size="16" font-weight="700" fill="#0f2a27">$0.60</text>
+<text x="236" y="310" font-size="16" text-anchor="end" fill="#0f2a27">GPT-6.2 Sol</text>
+<rect x="250" y="294" width="87.5" height="24" rx="6" fill="#0f766e"/>
+<text x="347.5" y="312" font-size="16" font-weight="700" fill="#0f2a27">$0.60</text>
+<text x="236" y="354" font-size="16" text-anchor="end" fill="#0f2a27">Claude Opus 5.6</text>
+<rect x="250" y="338" width="175.0" height="24" rx="6" fill="#0f766e"/>
+<text x="435.0" y="356" font-size="16" font-weight="700" fill="#0f2a27">$1.20</text>
+<text x="236" y="398" font-size="16" text-anchor="end" fill="#0f2a27">Claude Fable 5.2</text>
+<rect x="250" y="382" width="350.0" height="24" rx="6" fill="#0f766e"/>
+<text x="610.0" y="400" font-size="16" font-weight="700" fill="#0f2a27">$2.40</text>
+<text x="236" y="442" font-size="16" text-anchor="end" fill="#0f2a27">GPT-6.3 Astra</text>
+<rect x="250" y="426" width="350.0" height="24" rx="6" fill="#0f766e"/>
+<text x="610.0" y="444" font-size="16" font-weight="700" fill="#0f2a27">$2.40</text>
+<text x="36" y="504" font-size="14" fill="#5b6b68">실측이 아닌 단가 계산입니다. 토크나이저 차이와 캐시·배치 할인은 반영하지 않았습니다.</text>
+</svg>

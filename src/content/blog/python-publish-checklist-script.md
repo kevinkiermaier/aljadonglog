@@ -1,91 +1,87 @@
 ---
-title: "발행 전 마크다운 점검 스크립트: 끊긴 내부 링크·태그·금지 표현을 파이썬 한 번에"
-description: "글 13편이 되면서 손으로 하던 발행 전 점검을 파이썬 스크립트로 옮겼습니다. 프론트매터·설명 길이·내부 링크·이미지 대체텍스트·금지 표현·글자 수를 한 번에 검사하는 코드와, 12편에 돌려 나온 실제 결과를 정리했습니다."
+title: "발행 전 마크다운 점검 스크립트: 끊긴 링크·슬러그·이미지·고아 글을 파이썬 한 번에"
+description: "정적 블로그의 마크다운 글을 발행하기 전에 프론트매터, 슬러그 규칙, 끊긴 내부 링크, 대체 텍스트, 언어 표시 없는 코드 블록, 들어오는 링크가 없는 글, 한 번만 쓴 태그를 한 번에 검사하는 파이썬 스크립트입니다. 가상 글 3편으로 고치기 전후 결과를 보여 줍니다."
 pubDate: 2026-12-17
+updated: 2027-01-01
 category: "자동화 스크립트"
-tags: ["파이썬", "마크다운", "발행 점검", "내부 링크", "블로그 자동화"]
+tags: ["파이썬", "마크다운", "발행 전 점검", "내부 링크", "Astro"]
 draft: false
 order: 12
 ---
 
-<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>발행 체크리스트의 최소 테스트</strong><p>제목이 있는 파일과 제목만 비운 파일을 별도 폴더에 두고 검사합니다.</p><p class="check">두 번째 파일에서만 누락 경고가 나오고 파일 이름까지 표시돼야 수정할 위치를 찾을 수 있습니다.</p></aside>
+마크다운으로 블로그를 운영하면 글이 열 편을 넘어가는 시점부터 눈으로 하는 점검이 버거워집니다. 새 글의 링크가 맞는지, 예전 글 주소를 한 글자 틀리게 적지 않았는지, 이미지에 대체 텍스트를 넣었는지, 코드 블록에 언어를 적었는지를 매번 열어 보게 됩니다.
 
-글 8편까지는 발행 전 점검을 눈으로 했습니다. 13편이 되자 그게 안 됩니다. 새 글을 쓰면서 예전 글의 링크가 바뀌었는지, 설명이 너무 길어 잘리지 않는지, 카테고리 이름이 규칙과 맞는지 하나씩 열어 보는 데 시간이 더 걸립니다.
+이 글은 그 점검 가운데 **기계가 판정할 수 있는 것만** 모은 파이썬 스크립트 하나와, 가상 글 3편에 돌린 결과입니다. 예전에는 슬러그 점검, 읽기 시간 대조, 코드 블록 언어 표시, 인라인 코드·표 세기, 이미지 0장 점검, 들어오는 링크 세기, 태그 겹침, 새 글 파일 만들기를 각각 다른 글로 썼습니다. 독자 입장에서는 한 번에 돌릴 수 있는 도구가 더 쓸모 있어서 이 글로 합쳤습니다.
 
-그래서 [AI 초안 편집 순서](/blog/ai-draft-tells-six-patterns/)에서 사람이 하던 5단계 중 **기계로 판정할 수 있는 것만** 파이썬 스크립트로 옮겼습니다. 이 글은 그 스크립트와, 12편에 돌려서 실제로 나온 결과입니다.
+스크립트는 표준 라이브러리만 씁니다. 출력은 2027년 1월 1일 macOS의 Python 3.15.3에서 실행한 결과 그대로입니다.
 
 ## 무엇을 검사하나
 
-| 검사 | 경고 기준 | 왜 |
+| 검사 | 경고 기준 | 왜 필요한가 |
 | --- | --- | --- |
-| 필수 프론트매터 | `title`·`description`·`pubDate`·`category` 없음 | 빌드는 되지만 목록에서 빈칸이 나온다 |
-| `draft` 값 | `false`가 아님 | 초안인 줄 모르고 배포하면 404가 된다 |
-| 카테고리 이름 | 정해 둔 4개 밖 | 목록 페이지와 어긋난다 |
-| 제목 길이 | 60자 초과 | 검색 결과에서 잘린다 |
-| 설명 길이 | 80자 미만, 160자 초과 | 스니펫이 비거나 잘린다 |
-| 제목·설명 중복 | 같은 값이 두 번 | 복사한 글을 그대로 올린 흔적 |
-| 내부 링크 | `/blog/{슬러그}/`가 없는 글을 가리킴 | 404. 가장 자주 나는 사고 |
-| 이미지 대체텍스트 | `![](경로)` | 접근성, 그리고 렌더링 확인 |
-| 금지 표현 | 6개 목록 | AI 초안의 습관 |
-| 글자 수 | 1,200자 미만 | 목록에 "1분 읽기"로 뜬다 |
-| 소제목 | H2가 2개 미만 | 구조 없는 글이 된다 |
+| 필수 프론트매터 | title·description·pubDate·category 없음 | 빌드는 되지만 목록에 빈칸이 생긴다 |
+| draft 값 | false가 아님 | 초안을 공개했다고 착각하면 링크가 404가 된다 |
+| 카테고리 | 정해 둔 목록 밖 | 한 글자 오타는 조용히 새 카테고리가 된다 |
+| 슬러그 | 소문자·숫자·하이픈 60자 이내가 아님 | 파일 이름이 곧 주소다. 대문자는 서버에 따라 404가 난다 |
+| 설명 길이 | 80자 미만 또는 160자 초과 | 검색 결과 요약이 비거나 잘린다 |
+| 끊긴 내부 링크 | /blog/슬러그/가 없는 글을 가리킴 | 가장 흔한 사고다 |
+| 이미지 | 0장이거나 대체 텍스트가 빔 | 결과를 보여 줄 그림이 없거나 화면 낭독기에서 읽히지 않는다 |
+| 코드 블록 | 여는 줄에 언어 표시 없음 | 구문 강조가 빠지고 복사할 때 헷갈린다 |
+| 금지 표현 | 정해 둔 목록 | AI 초안의 습관이 남는다 |
+| 분량·소제목 | 본문 2,000자 미만, 소제목 2개 미만 | 독자 문제를 풀기에는 짧은 글일 가능성이 크다 |
+| 들어오는 링크 | 다른 글에서 0개 | 목록에서 밀리면 찾아갈 길이 없는 고아 글이 된다 |
+| 태그 | 한 번만 쓰인 태그 | 묶는 역할을 못 하는 태그다 |
 
-숫자는 모두 이 사이트 기준으로 제가 정한 값입니다. 정답이 아니라 **판단을 매번 반복하지 않기 위한 고정값**입니다.
+기준 숫자는 정답이 아니라 **판단을 매번 반복하지 않으려고 고정한 값**입니다. 본인 블로그에 맞게 바꿔 쓰면 됩니다. 분량 기준 2,000자는 코드 블록과 링크 주소를 뺀 글자 수입니다.
 
-## 코드
+## 스크립트
 
-표준 라이브러리만 씁니다. `yaml`을 설치하지 않아도 되도록 프론트매터는 정규식과 `json`으로 읽습니다. 이 사이트의 프론트매터가 YAML 중에서도 단순한 형태라 가능한 방법입니다.
+프론트매터는 `title: "…"`, `tags: ["…"]`처럼 한 줄짜리 단순한 형식이라고 가정하고, YAML 라이브러리 없이 `json.loads`로 읽습니다. 여러 줄 YAML을 쓰는 블로그라면 이 부분만 바꿔야 합니다.
 
 ```python
 #!/usr/bin/env python3
-"""발행 전 마크다운 점검. python3 preflight.py src/content/blog"""
-import json, re, sys
+"""발행 전 마크다운 점검. 사용법: python3 preflight.py src/content/blog"""
+import collections
+import json
+import re
+import sys
 from pathlib import Path
 
 CATEGORIES = {"블로그 자동화", "AI 도구 실험", "실패·보류 기록", "자동화 스크립트"}
-STATIC_PATHS = {"/", "/about/", "/blog/", "/category/", "/contact/", "/privacy/"}
-BANNED = ["결론적으로", "이를 통해", "뿐만 아니라",
-          "다시 말해", "시사하는 바가 크다", "귀추가 주목된다"]
+BANNED = ["결론적으로", "이를 통해", "뿐만 아니라", "다시 말해"]
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
-def parse_frontmatter(text):
+
+def parse(text):
     end = text.find("\n---", 3)
-    raw, body = text[3:end].strip("\n"), text[end + 4:]
     data = {}
-    for line in raw.splitlines():
+    for line in text[3:end].strip("\n").splitlines():
         key, _, value = line.partition(":")
         value = value.strip()
-        if not value:
-            continue
         if value.startswith(("[", '"')):
             data[key.strip()] = json.loads(value)
         elif value in {"true", "false"}:
             data[key.strip()] = value == "true"
-        else:
+        elif value:
             data[key.strip()] = value
-    return data, body
+    return data, text[end + 4:]
 
-def plain_text(md):
+
+def plain_len(md):
     t = re.sub(r"```[\s\S]*?```", " ", md)
-    t = re.sub(r"<[^>]+>", " ", t)
     t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
-    t = re.sub(r"[#>*_`|\-]", " ", t)
-    return re.sub(r"\s+", "", t)
+    return len(re.sub(r"[\s#>*_`|\-]", "", t))
 
-def strip_code(md):
-    """코드 블록과 인라인 코드를 걷어낸다."""
-    without_fence = re.sub(r"```[\s\S]*?```", " ", md)
-    return re.sub(r"`[^`\n]*`", " ", without_fence)
 
-def check(paths):
-    rows, errors = [], 0
+def main(folder):
+    paths = sorted(Path(folder).glob("*.md"))
+    if not paths:
+        raise SystemExit(f"중단: {folder}에 .md 파일이 없습니다")
     slugs = {p.stem for p in paths}
-    titles, descs = {}, {}
-
-    for path in sorted(paths):
-        text = path.read_text(encoding="utf-8")
-        fm, body = parse_frontmatter(text)
-        issues = []
-
+    inbound, tags, report = collections.Counter(), collections.Counter(), {}
+    for p in paths:
+        fm, body = parse(p.read_text(encoding="utf-8"))
+        issues = report.setdefault(p.stem, [])
         for field in ("title", "description", "pubDate", "category"):
             if not fm.get(field):
                 issues.append(f"{field} 없음")
@@ -93,142 +89,128 @@ def check(paths):
             issues.append("draft가 false가 아님")
         if fm.get("category") not in CATEGORIES:
             issues.append(f"카테고리 불일치: {fm.get('category')}")
-
-        title, desc = str(fm.get("title", "")), str(fm.get("description", ""))
-        if len(title) > 60:
-            issues.append(f"제목 {len(title)}자 (60자 초과)")
-        if not 80 <= len(desc) <= 160:
-            issues.append(f"설명 {len(desc)}자 (권장 80~160자)")
-        if title in titles:
-            issues.append(f"제목 중복: {titles[title]}")
-        titles[title] = path.stem
-        if desc in descs:
-            issues.append(f"설명 중복: {descs[desc]}")
-        descs[desc] = path.stem
-
-        for target in re.findall(r"\]\((/[^)\s]*)\)", body):
-            if target.startswith("/blog/"):
-                slug = target.rstrip("/").split("/")[-1]
-                if slug not in slugs:
-                    issues.append(f"끊긴 링크: {target}")
-            elif target.startswith("/category/"):
-                pass
-            elif target not in STATIC_PATHS:
-                issues.append(f"확인 필요 링크: {target}")
-
-        no_code = strip_code(body)
-        for alt, _ in re.findall(r"!\[([^\]]*)\]\(([^)]*)\)", no_code):
-            if not alt.strip():
-                issues.append("이미지 alt 비어 있음")
-
-        if "preflight: skip banned" not in body:
-            hits = [w for w in BANNED if w in no_code]
-            if hits:
-                issues.append("금지 표현: " + ", ".join(hits))
-
-        chars = len(plain_text(body))
-        if chars < 1200:
-            issues.append(f"본문 {chars}자 (1,200자 미만)")
+        if not SLUG.fullmatch(p.stem) or len(p.stem) > 60:
+            issues.append("슬러그는 소문자·숫자·하이픈 60자 이내")
+        if not 80 <= len(fm.get("description", "")) <= 160:
+            issues.append(f"설명 {len(fm.get('description', ''))}자 (권장 80~160자)")
+        tags.update(fm.get("tags", []))
+        code_free = re.sub(r"```[\s\S]*?```", " ", body)
+        for target in re.findall(r"\]\(/blog/([^/)]+)/?\)", code_free):
+            if target in slugs:
+                inbound[target] += 1
+            else:
+                issues.append(f"끊긴 내부 링크: /blog/{target}/")
+        images = re.findall(r"!\[([^\]]*)\]\(", code_free)
+        if not images:
+            issues.append("본문 이미지 0장")
+        if any(not alt.strip() for alt in images):
+            issues.append("대체 텍스트 빈 이미지")
+        fences = re.findall(r"^```(\S*)", body, re.M)[0::2]  # 여는 줄만
+        if "" in fences:
+            issues.append(f"언어 표시 없는 코드 블록 {fences.count('')}개")
+        hits = [w for w in BANNED if w in code_free]
+        if hits:
+            issues.append("금지 표현: " + ", ".join(hits))
+        chars = plain_len(body)
+        if chars < 2000:
+            issues.append(f"본문 {chars}자 (2,000자 미만)")
         if body.count("\n## ") < 2:
-            issues.append("H2 소제목 2개 미만")
+            issues.append("소제목 2개 미만")
+    for slug in slugs:
+        if not inbound[slug]:
+            report[slug].append("다른 글에서 들어오는 링크 0개")
+    total = 0
+    for slug, issues in sorted(report.items()):
+        print(f"{slug}: {'OK' if not issues else str(len(issues)) + '건'}")
+        for item in issues:
+            print(f"  - {item}")
+        total += len(issues)
+    once = sorted(t for t, n in tags.items() if n == 1)
+    print(f"한 번만 쓴 태그 {len(once)}개: {', '.join(once)}")
+    print(f"글 {len(paths)}편 · 지적 {total}건")
+    return 1 if total else 0
 
-        rows.append({"slug": path.stem, "chars": chars,
-                     "minutes": max(1, round(chars / 500)), "issues": issues})
-        errors += len(issues)
-    return rows, errors
-
-def main():
-    paths = sorted(Path(sys.argv[1]).glob("*.md"))
-    rows, errors = check(paths)
-    for r in rows:
-        mark = "OK" if not r["issues"] else f"{len(r['issues'])}건"
-        print(f"{r['slug']:52} {r['chars']:>6} {r['minutes']:>3}  {mark}")
-        for i in r["issues"]:
-            print(f"    - {i}")
-    print(f"글 {len(rows)}편 · 문제 없음 {sum(1 for r in rows if not r['issues'])}편 · 지적 {errors}건")
-    return 0 if errors == 0 else 1
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1] if len(sys.argv) > 1 else "src/content/blog"))
 ```
 
-읽기 시간은 이 사이트가 쓰는 기준(한국어 분당 약 500자)과 같게 맞췄습니다. 스크립트가 계산한 값과 페이지에 표시되는 값이 다르면 둘 중 하나가 틀린 것이므로, 두 곳의 기준을 일치시키는 게 먼저입니다.
+몇 가지 설계 이유를 적어 둡니다.
 
-## 12편에 돌린 실제 결과
+- **코드 블록 안은 검사하지 않습니다.** 코드 예시 속의 `[링크](/blog/예시/)`나 금지 표현까지 세면 가짜 경고가 쌓입니다. 코드 블록을 먼저 걷어 낸 `code_free`로 링크·이미지·금지 표현을 봅니다.
+- **코드 블록 언어는 여는 줄만 봅니다.** 펜스는 여는 줄과 닫는 줄이 짝을 이루므로 `findall` 결과의 짝수 번째만 고릅니다.
+- **들어오는 링크는 모든 글을 다 읽은 뒤에 셉니다.** 한 글의 링크가 다른 글의 고아 여부를 바꾸기 때문입니다.
+- **문제가 하나라도 있으면 종료 코드 1**을 돌려줍니다. 배포 스크립트 앞에 `python3 preflight.py src/content/blog && npm run build`처럼 붙이면 문제가 있을 때 빌드로 넘어가지 않습니다.
 
-글 12편 상태(이 글을 쓰기 전)로 돌린 출력입니다.
+정규식 문법은 [Python 공식 re 문서](https://docs.python.org/3/library/re.html), 개수 세기는 [collections.Counter 문서](https://docs.python.org/3/library/collections.html#collections.Counter)를 기준으로 했습니다(2027년 1월 1일 확인).
 
+## 가상 글 3편에 돌린 결과
+
+일부러 문제를 심은 가상 글 3편을 `blog/` 폴더에 두고 실행했습니다. `file-rename-by-date.md`에는 다른 글 주소를 한 글자 틀리게 적었고, `Inquiry_Tags.md`는 대문자와 밑줄이 든 파일 이름에 목록에 없는 카테고리를 넣었습니다.
+
+```text
+$ python3 preflight.py blog
+Inquiry_Tags: 5건
+  - 카테고리 불일치: 업무 실습
+  - 슬러그는 소문자·숫자·하이픈 60자 이내
+  - 본문 이미지 0장
+  - 본문 763자 (2,000자 미만)
+  - 다른 글에서 들어오는 링크 0개
+file-rename-by-date: 7건
+  - 설명 18자 (권장 80~160자)
+  - 끊긴 내부 링크: /blog/order-csv-duplicate/
+  - 대체 텍스트 빈 이미지
+  - 언어 표시 없는 코드 블록 1개
+  - 금지 표현: 이를 통해
+  - 본문 771자 (2,000자 미만)
+  - 소제목 2개 미만
+order-csv-duplicates: 2건
+  - 본문 1733자 (2,000자 미만)
+  - 다른 글에서 들어오는 링크 0개
+한 번만 쓴 태그 5개: CSV, 문의, 분류, 주문, 파일명
+글 3편 · 지적 14건
 ```
-adsense-before-ad-code                                 3066   6  OK
-adsense-low-value-content-checklist                    3135   6  OK
-adsense-revenue-reverse-calculator                     4557   9  OK
-ai-draft-tells-six-patterns                            2234   4  1건
-    - 끊긴 링크: /blog/python-publish-checklist-script/
-astro-cloudflare-deploy-3-blocks                       2125   4  1건
-    - 설명 75자 (권장 80~160자)
-claude-vs-codex-blog-workflow                          3991   8  OK
-cloudflare-workers-github-auto-deploy                  3213   6  1건
-    - 설명 170자 (권장 80~160자)
-gsc-sitemap-first-indexing                             4109   8  OK
-make-vs-n8n-vs-python-automation                       3055   6  OK
-naver-adpost-hold-5-blogs                              1424   3  1건
-    - 설명 67자 (권장 80~160자)
-naver-upload-kit-python                                1554   3  OK
-no-node-build-portable-node                            2380   5  OK
-글 12편 · 문제 없음 8편 · 지적 4건
+
+가장 먼저 볼 줄은 `끊긴 내부 링크: /blog/order-csv-duplicate/`입니다. 실제 주소는 `order-csv-duplicates`인데 끝의 s가 빠졌습니다. 빌드는 아무 경고 없이 성공하고, 독자가 누르는 순간 404가 됩니다.
+
+같은 오타 때문에 `order-csv-duplicates`에 `다른 글에서 들어오는 링크 0개`가 붙었습니다. 링크를 걸었다고 생각했던 글이 실제로는 고아 글이었던 셈입니다. 두 경고가 한 원인에서 나왔다는 것은 결과를 나란히 놓아야 보입니다.
+
+`Inquiry_Tags`의 `카테고리 불일치: 업무 실습`은 빌드에서 걸리지 않는 종류의 실수입니다. 카테고리 목록 페이지는 정해 둔 이름만 보여 주므로, 이 글은 어느 카테고리 목록에도 나오지 않게 됩니다.
+
+## 고친 뒤 다시 돌리기
+
+`file-rename-by-date.md`만 고쳤습니다. 링크 오타를 바로잡고, 금지 표현이 든 문장을 바꾸고, 빈 대체 텍스트에 "바꾸기 전 파일 목록"을 넣고, 코드 블록 여는 줄에 `bash`를 붙였습니다.
+
+```text
+$ python3 preflight.py blog
+…
+file-rename-by-date: 3건
+  - 설명 18자 (권장 80~160자)
+  - 본문 784자 (2,000자 미만)
+  - 소제목 2개 미만
+order-csv-duplicates: 1건
+  - 본문 1733자 (2,000자 미만)
+한 번만 쓴 태그 5개: CSV, 문의, 분류, 주문, 파일명
+글 3편 · 지적 9건
 ```
 
-종료 코드는 지적이 있으면 1입니다. 그래서 커밋 전에 그냥 실행해 두면 실패로 표시되고, 배포 스크립트에 넣으면 점검을 건너뛴 발행이 막힙니다.
+![가상 글 3편 점검 결과: 고치기 전 지적 14건, 슬러그 오타 하나를 고치자 끊긴 링크와 고아 글 경고가 함께 사라지고 9건이 남음](/examples/guides/preflight.svg)
 
-결과에서 세 가지가 나왔습니다.
+링크 오타 하나를 고치자 `order-csv-duplicates`의 고아 경고도 함께 사라졌습니다. 남은 9건은 분량·설명·소제목처럼 사람이 글을 더 써야 풀리는 문제입니다. 스크립트가 할 수 있는 일은 여기까지입니다.
 
-### 1. 기존 글 3편의 설명 길이가 기준을 벗어났다
+## 새 글 파일을 만들 때 덮어쓰기 막기
 
-75자, 170자, 67자. 이 사이트의 목록 카드와 검색 스니펫은 설명을 그대로 씁니다. 67자는 짧아서 무슨 글인지 알기 어렵고, 170자는 잘릴 가능성이 있습니다.
+점검보다 먼저 막을 수 있는 사고도 있습니다. 파일 이름이 곧 주소인 정적 블로그에서 같은 슬러그로 새 파일을 만들면, 오류 없이 **예전 글을 덮어씁니다**. 새 글 파일을 만드는 스크립트라면 파일을 `open(path, "x")`로 여는 것만으로 막을 수 있습니다. `"x"` 모드는 파일이 이미 있으면 `FileExistsError`를 내고 멈춥니다([open() 공식 문서](https://docs.python.org/3/library/functions.html#open)).
 
-이 3편은 이미 발행된 글입니다. 스크립트가 잡았다고 바로 고치는 게 아니라, **검색에서 어떤 문구로 보이는지 확인하고** 고칠지 정합니다. 이미 색인이 생성된 글의 설명을 바꾸면 스니펫이 달라지므로, 손볼 가치가 있을 때만 손대는 쪽이 맞습니다.
+같은 날 여러 편을 올리는 블로그라면 목록 순서를 정하는 값(`order` 같은 프론트매터)을 기존 최댓값보다 1 크게 자동으로 매기는 것도 좋습니다. 손으로 적으면 같은 값이 두 번 나오기 쉽습니다.
 
-### 2. 코드 안의 예시를 진짜로 센다
+## 이 스크립트가 하지 않는 것
 
-12편 중 1편(이 사이트의 AI 문장 패턴 글)이 금지 표현으로 걸렸는데, 그 글은 금지 표현을 **예시로 인용**한 글입니다. 같은 이유로 이 글도 처음 돌렸을 때 "이미지 alt 비어 있음"이 떴습니다. 본문 표에 `![](경로)`를 예시로 적어 두었기 때문입니다.
+- **사실 확인.** 요금·버전·정책 숫자가 맞는지는 원문을 열어 봐야 합니다.
+- **글 사이의 중복 주제.** 제목이 달라도 같은 검색 의도를 다루는 글은 사람이 목록을 읽고 판단합니다. 비슷한 글이 쌓이면 하나로 합치고 예전 주소를 합친 글로 연결하는 편이 독자에게 낫습니다.
+- **외부 링크 상태.** 다른 사이트의 주소가 살아 있는지는 배포 후 점검에서 봅니다. 방법은 [배포 직후 확인 스크립트](/blog/post-deploy-http-check-script/)에 정리했습니다.
+- **화면에 실제로 어떻게 보이는지.** 표가 휴대폰에서 잘리는지, 이미지가 읽히는지는 브라우저로 확인합니다.
 
-두 경우 다 원인은 같습니다. **검사 대상이 마크다운 원문이라는 점**입니다. 그래서 코드 블록과 인라인 코드를 걷어낸 문자열로 검사하도록 고쳤습니다(위 코드의 `strip_code`).
+같은 상황이라면 지금 블로그 폴더에 위 스크립트를 한 번 돌려 `끊긴 내부 링크`와 `들어오는 링크 0개` 두 줄부터 확인해 보세요. 가장 적은 수고로 독자가 겪는 404와 고아 글을 줄일 수 있는 항목입니다. 초안 문장 자체의 반복 패턴은 [AI가 쓴 블로그 초안 고치는 법](/blog/ai-draft-tells-six-patterns/)에서 따로 셉니다.
 
-그래서 두 가지를 더했습니다.
-
-- 코드 블록과 인라인 코드를 제외하고 검사한다 (위 코드의 `strip_code`)
-- 본문에 `<!-- preflight: skip banned -->`가 있으면 그 파일만 이 검사를 건너뛴다
-
-예외를 파일 단위로 두는 방식은 위험합니다. 마커를 붙인 뒤로는 그 글에 진짜 습관이 들어와도 안 잡힙니다. 그래서 마커는 **이유를 함께 적는 주석**으로만 쓰고 있습니다.
-
-### 3. 내부 링크 검사가 실제로 끊긴 링크를 잡았다
-
-이 글을 가리키는 링크가 두 글에 먼저 들어가 있었습니다. 아직 쓰지 않은 글을 먼저 링크한 상태라 12편 기준으로는 404입니다. 스크립트가 없었으면 배포한 뒤에야 알았을 겁니다.
-
-이건 순서 문제입니다. **링크를 먼저 걸고 글을 나중에 쓰면, 그 사이에 배포하면 404가 나갑니다.** 지금은 새 글 발행 전에 스크립트를 돌려 끊긴 링크 0건을 확인한 뒤 배포합니다.
-
-## 스크립트가 하지 않는 것
-
-기계가 판정할 수 없는 항목은 일부러 넣지 않았습니다.
-
-- **사실 확인** — 문서에 그렇게 적혀 있는지, 숫자가 맞는지는 사람이 봐야 합니다.
-- **경험 여부** — "해 보니"가 사실인지 아닌지는 문장만으로 알 수 없습니다.
-- **주제 중복 판단** — 제목이 달라도 내용이 겹치는 글은 사람이 읽어야 압니다.
-- **렌더링 확인** — 마크다운이 HTML로 제대로 나오는지, 링크가 실제로 200인지는 빌드·배포 뒤에 확인합니다. 이 확인은 [색인 상태를 확인하는 순서](/blog/gsc-sitemap-first-indexing/)에 정리해 두었습니다.
-
-이 네 가지가 남아 있으므로 스크립트를 통과했다고 발행할 수 있는 건 아닙니다. **통과는 최소 조건**입니다.
-
-## 정리
-
-글 수가 열 편을 넘으면 발행 전 점검은 기억력으로 하기 어려워집니다. 스크립트로 옮길 만한 것은 다섯 가지입니다.
-
-1. 프론트매터 필수 값과 카테고리 이름
-2. 설명·제목 길이
-3. 내부 링크가 실제 글을 가리키는지
-4. 금지 표현
-5. 글자 수와 소제목 개수
-
-여기에 **종료 코드**를 붙여 두면 배포 전에 자동으로 걸립니다. 판단이 필요한 항목은 사람이 남기고, 반복되는 확인만 기계에 넘기는 것이 요점입니다.
-
-**이어서 해보기**  
-[발행 전 검사가 막아야 할 실수](/blog/daily-five-posts-preflight-checks/)
+<!-- preflight: skip banned — 이 글은 금지 표현 자체를 예시로 인용한다 -->

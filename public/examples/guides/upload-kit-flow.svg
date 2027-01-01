@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 528" width="720" height="528" role="img" aria-label="업로드 키트 페이지가 만드는 순서">
+<style>text{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}</style>
+<rect width="720" height="528" rx="18" fill="#f7faf9"/>
+<text x="36" y="52" font-size="26" font-weight="800" fill="#0f2a27">업로드 키트 페이지가 만드는 순서</text>
+<text x="36" y="84" font-size="16" fill="#4b5f5c">python3 make_upload_kit.py &lt;글 폴더&gt; → upload-kit.html</text>
+<rect x="28" y="110" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="141" font-size="17" font-weight="700" fill="#0f2a27">제목</text>
+<text x="672" y="141" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">일반 텍스트로 복사</text>
+<rect x="28" y="168" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="199" font-size="17" font-weight="700" fill="#0f2a27">본문 1</text>
+<text x="672" y="199" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">서식 HTML + 텍스트 함께 복사</text>
+<rect x="28" y="226" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="257" font-size="17" font-weight="700" fill="#0f2a27">사진 자리 [이미지: …]</text>
+<text x="672" y="257" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">파일 이름과 미리보기만 표시</text>
+<rect x="28" y="284" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="315" font-size="17" font-weight="700" fill="#0f2a27">본문 2 …</text>
+<text x="672" y="315" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">서식 HTML + 텍스트 함께 복사</text>
+<rect x="28" y="342" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="373" font-size="17" font-weight="700" fill="#0f2a27">태그</text>
+<text x="672" y="373" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">일반 텍스트로 복사</text>
+<rect x="28" y="400" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="431" font-size="17" font-weight="700" fill="#0f2a27">발행 버튼</text>
+<text x="672" y="431" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">사람이 직접 누름</text>
+<text x="36" y="500" font-size="14" fill="#5b6b68">사진 업로드와 발행은 자동화하지 않았습니다. 계정 제재 위험을 피하려는 선택입니다.</text>
+</svg>

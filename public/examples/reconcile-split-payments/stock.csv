@@ -1,0 +1,5 @@
+sku,on_hand,reserved,inbound,target,pack
+BOX,12,5,0,20,6
+BAG,8,3,15,20,10
+TAG,6,4,0,12,5
+CUP,30,0,0,15,8

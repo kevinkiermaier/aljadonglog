@@ -8,7 +8,6 @@ draft: false
 order: 24
 ---
 
-<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>끝 슬래시가 다른 주소 확인하기</strong><p>같은 글을 끝에 슬래시가 있는 주소와 없는 주소로 열어 최종 주소와 응답 코드를 각각 메모하세요.</p><p class="check">두 주소가 모두 열리더라도 대표 주소와 내부 링크의 표기가 같은지 한 번 더 봅니다.</p></aside>
 
 이 사이트의 페이지 주소는 전부 슬래시(`/`)로 끝납니다. 사이트맵에 실린 주소도, 본문의 내부 링크도 그렇습니다. 그런데 슬래시를 빼고 들어오거나 주소 끝에 `index.html`을 붙이거나 대문자로 치면 어떻게 되는지 확인한 적은 없었습니다.
 
@@ -104,7 +103,7 @@ location: /blog/adsense-before-ad-code/
 
 `/ads.txt`는 200과 `text/plain`으로 응답하지만 파일 크기가 0바이트입니다. 주소가 200이라는 사실과 내용이 있다는 사실은 다릅니다. 이 상태가 애드센스에 어떤 의미인지는 [애드센스 코드를 넣기 전에 사이트에서 먼저 고칠 것](/blog/adsense-before-ad-code/)에 적어 두었습니다.
 
-배포 확인 스크립트도 같은 이유로 상태 코드만 보지 않고 리다이렉트를 따라간 뒤 페이지 제목까지 확인합니다. [배포 직후 확인 스크립트](/blog/post-deploy-http-check-script/)와 [사이트맵 스냅샷 비교 스크립트](/blog/sitemap-snapshot-diff-script/)가 그 도구이고, 사이트맵의 주소를 전부 요청해 200과 제목을 봅니다. [Search Console 사이트맵 제출부터 첫 색인 확인까지](/blog/gsc-sitemap-first-indexing/)에서 정리한 대로 검색엔진에는 슬래시 붙은 최종 주소가 정본으로 제출됩니다.
+배포 확인 스크립트도 같은 이유로 상태 코드만 보지 않고 리다이렉트를 따라간 뒤 페이지 제목까지 확인합니다. [배포 직후 확인 스크립트](/blog/post-deploy-http-check-script/)와 [사이트맵 스냅샷 비교 스크립트](/blog/post-deploy-http-check-script/)가 그 도구이고, 사이트맵의 주소를 전부 요청해 200과 제목을 봅니다. [Search Console 사이트맵 제출부터 첫 색인 확인까지](/blog/gsc-sitemap-first-indexing/)에서 정리한 대로 검색엔진에는 슬래시 붙은 최종 주소가 정본으로 제출됩니다.
 
 ## 우리 글의 내부 링크는 전부 슬래시로 끝난다
 

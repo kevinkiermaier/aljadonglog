@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" width="720" height="356" role="img" aria-label="월 100편 가정 시 필요한 플랜과 월 요금">
+<style>text{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}</style>
+<rect width="720" height="356" rx="18" fill="#f7faf9"/>
+<text x="36" y="52" font-size="26" font-weight="800" fill="#0f2a27">월 100편 가정 시 필요한 플랜과 월 요금</text>
+<text x="36" y="84" font-size="16" fill="#4b5f5c">Make 1,250크레딧 · n8n 190회 · 본문 표의 가정 그대로</text>
+<text x="236" y="134" font-size="16" text-anchor="end" fill="#0f2a27">Make Core</text>
+<rect x="250" y="118" width="210.0" height="24" rx="6" fill="#0f766e"/>
+<text x="470.0" y="136" font-size="16" font-weight="700" fill="#0f2a27">$12</text>
+<text x="236" y="178" font-size="16" text-anchor="end" fill="#0f2a27">n8n Starter (연간 결제)</text>
+<rect x="250" y="162" width="350.0" height="24" rx="6" fill="#0f766e"/>
+<text x="610.0" y="180" font-size="16" font-weight="700" fill="#0f2a27">€20</text>
+<text x="236" y="222" font-size="16" text-anchor="end" fill="#0f2a27">n8n 셀프호스팅</text>
+<rect x="250" y="206" width="87.5" height="24" rx="6" fill="#0f766e"/>
+<text x="347.5" y="224" font-size="16" font-weight="700" fill="#0f2a27">서버비 약 $5 가정</text>
+<text x="236" y="266" font-size="16" text-anchor="end" fill="#0f2a27">파이썬 (내 컴퓨터)</text>
+<rect x="250" y="250" width="3.0" height="24" rx="6" fill="#0f766e"/>
+<text x="263.0" y="268" font-size="16" font-weight="700" fill="#0f2a27">0 (서버 쓰면 서버비)</text>
+<text x="36" y="328" font-size="14" fill="#5b6b68">LLM API 비용은 별도입니다. 통화가 달라 막대 길이는 대략적인 비교용입니다.</text>
+</svg>

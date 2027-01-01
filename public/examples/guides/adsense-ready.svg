@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 528" width="720" height="528" role="img" aria-label="가상 사이트 애드센스 기본 항목 점검">
+<style>text{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}</style>
+<rect width="720" height="528" rx="18" fill="#f7faf9"/>
+<text x="36" y="52" font-size="26" font-weight="800" fill="#0f2a27">가상 사이트 애드센스 기본 항목 점검</text>
+<text x="36" y="84" font-size="16" fill="#4b5f5c">adsense_ready.py · 로컬 서버 · Python 3.15.3 · 2027-01-01</text>
+<rect x="28" y="110" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="141" font-size="17" font-weight="700" fill="#0f2a27">ads.txt (200인데 0바이트)</text>
+<text x="672" y="141" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">확인 → 한 줄 추가 후 통과</text>
+<rect x="28" y="168" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="199" font-size="17" font-weight="700" fill="#0f2a27">소유권 meta 태그</text>
+<text x="672" y="199" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">통과</text>
+<rect x="28" y="226" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="257" font-size="17" font-weight="700" fill="#0f2a27">meta와 ads.txt 게시자 ID 일치</text>
+<text x="672" y="257" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">확인 → 통과</text>
+<rect x="28" y="284" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="315" font-size="17" font-weight="700" fill="#0f2a27">robots.txt의 Disallow: /</text>
+<text x="672" y="315" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">확인 → Allow로 바꾼 뒤 통과</text>
+<rect x="28" y="342" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="373" font-size="17" font-weight="700" fill="#0f2a27">개인정보처리방침 aboutads.info 안내</text>
+<text x="672" y="373" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">확인 → 추가 후 통과</text>
+<rect x="28" y="400" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="431" font-size="17" font-weight="700" fill="#0f2a27">소개·문의 페이지 200</text>
+<text x="672" y="431" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">통과</text>
+<text x="36" y="500" font-size="14" fill="#5b6b68">기계로 볼 수 있는 기본 항목만 봅니다. 심사의 중심인 콘텐츠 가치는 사람이 판단합니다.</text>
+</svg>

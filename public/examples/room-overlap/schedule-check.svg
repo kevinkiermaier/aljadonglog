@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 528" width="720" height="528" role="img" aria-label="일정·배정 실행 결과">
+<style>text{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}</style>
+<rect width="720" height="528" rx="18" fill="#f7faf9"/>
+<text x="36" y="52" font-size="26" font-weight="800" fill="#0f2a27">일정·배정 실행 결과</text>
+<text x="36" y="84" font-size="16" fill="#4b5f5c">schedule_check.py · 가상 자료 · Python 3.15.3 · 2027-01-01</text>
+<rect x="28" y="110" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="141" font-size="17" font-weight="700" fill="#0f2a27">A(09:00~11:00) 안에 숨은 B</text>
+<text x="672" y="141" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">09:30~10:00 충돌</text>
+<rect x="28" y="168" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="199" font-size="17" font-weight="700" fill="#0f2a27">A 안에 숨은 C</text>
+<text x="672" y="199" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">10:15~10:45 충돌</text>
+<rect x="28" y="226" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="257" font-size="17" font-weight="700" fill="#0f2a27">A 종료 11:00 = D 시작 11:00</text>
+<text x="672" y="257" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">충돌 아님</text>
+<rect x="28" y="284" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="315" font-size="17" font-weight="700" fill="#0f2a27">E는 시간이 겹치지만 5층</text>
+<text x="672" y="315" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">방이 달라 충돌 아님</text>
+<rect x="28" y="342" width="664" height="48" rx="10" fill="#e3f4f1" stroke="#0f766e"/>
+<text x="48" y="373" font-size="17" font-weight="700" fill="#0f2a27">요청 6건 번갈아 배정</text>
+<text x="672" y="373" font-size="17" text-anchor="end" fill="#0f766e" font-weight="700">A 90분 · B 15분</text>
+<rect x="28" y="400" width="664" height="48" rx="10" fill="#ffffff" stroke="#d5e0de"/>
+<text x="48" y="431" font-size="17" font-weight="700" fill="#0f2a27">맡은 시간이 적은 창구 우선</text>
+<text x="672" y="431" font-size="17" text-anchor="end" fill="#33403e" font-weight="500">A 65분 · B 40분</text>
+<text x="36" y="500" font-size="14" fill="#5b6b68">긴 예약 하나가 짧은 예약 여러 개를 품는 경우를 놓치지 않도록 모든 쌍을 비교합니다.</text>
+</svg>

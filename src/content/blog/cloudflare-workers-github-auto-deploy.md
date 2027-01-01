@@ -8,7 +8,6 @@ draft: false
 order: 4
 ---
 
-<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>자동 배포의 경계를 정하기</strong><p>실제 서비스와 분리한 미리보기에서 제목 한 줄만 수정합니다. 커밋과 빌드 로그, 미리보기 제목을 차례로 맞춰 보세요.</p><p class="check">각 단계가 같은 변경을 가리킬 때만 운영 배포 대상으로 판단합니다.</p></aside>
 
 이 블로그는 Astro로 만든 정적 사이트를 Cloudflare Workers의 정적 자산 기능으로 올립니다. 처음에는 제 컴퓨터에서 `npx wrangler deploy`를 직접 실행해 배포했습니다. 글이 3편일 때는 그걸로 충분했습니다. 문제는 글을 쓰는 일과 배포하는 일이 분리되어 있다는 점이었습니다.
 

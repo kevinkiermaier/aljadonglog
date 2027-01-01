@@ -2,17 +2,19 @@
 title: "Astro 블로그를 Cloudflare에 올리다 막힌 3곳: 로그인 시간 초과, Pages 명령, 빈 배포"
 description: "AI 코딩 도구로 만든 Astro 블로그를 Cloudflare에 배포하면서 실제로 막혔던 세 군데와 해결 방법을 순서대로 기록했습니다."
 pubDate: 2026-12-16
+updated: 2027-01-01
 category: "블로그 자동화"
 tags: ["Astro", "Cloudflare", "배포", "Wrangler"]
 draft: false
 order: 6
 ---
 
-<aside class="reader-note"><small>직접 해보기 · 연습 예시</small><strong>배포 오류를 좁히는 순서</strong><p>빌드 결과 폴더에 첫 화면 파일이 있는지, 배포 대상 폴더가 그 위치와 같은지, 공개 주소가 같은 문장을 보여 주는지 차례로 확인합니다.</p><p class="check">처음 달라진 지점의 설정만 바꿔야 원인을 구별할 수 있습니다.</p></aside>
 
 이 블로그는 Astro로 만든 정적 사이트이고, Cloudflare에서 돌아갑니다. 사이트 틀을 만드는 데는 몇십 분이면 충분했는데, **인터넷에 올리는 데서 세 번 막혔습니다.** 같은 조합(Astro + Cloudflare + AI 코딩 도구)을 쓰는 분이라면 같은 곳에서 막힐 가능성이 높아서 순서대로 남깁니다.
 
 작업 환경은 2026년 12월 기준 macOS, Node 25, Astro 7, Wrangler 4.173입니다. 버전이 다르면 메시지가 조금 다를 수 있습니다.
+
+![Astro를 Cloudflare에 배포하며 막힌 세 곳: wrangler login 시간 초과, pages 명령이 어댑터를 자동 설치, 첫 배포에서 파일 0개 업로드. 어댑터 제거 후 19개 파일 업로드](/examples/guides/astro-deploy-blocks.svg)
 
 ## 막힌 곳 1. `wrangler login`이 계속 시간 초과
 
@@ -51,7 +53,7 @@ npx wrangler pages project create aijadonglog --production-branch main
 - `astro.config.mjs`에 `adapter: cloudflare()`가 추가됨
 - `cloudflare.config.ts` 파일이 새로 생김
 
-경고 메시지를 읽어 보니, 2026년 12월 기준 Pages는 Workers로 통합되는 중이라 `wrangler pages` 명령이 새 CLI(`cf`)로 작업을 넘기려다 실패한 것이었습니다. 문제는 그 과정에서 서버 렌더링용 설정을 프로젝트에 넣어 버린 것입니다. 이 블로그는 서버가 필요 없는 정적 사이트라서, 이 설정이 들어가자 빌드 결과물이 엉뚱한 폴더로 나가기 시작했습니다.
+경고 메시지를 읽어 보니, 당시(2026년 12월) 기준으로 Pages는 Workers로 통합되는 중이라 `wrangler pages` 명령이 새 CLI(`cf`)로 작업을 넘기려다 실패한 것이었습니다. 문제는 그 과정에서 서버 렌더링용 설정을 프로젝트에 넣어 버린 것입니다. 이 블로그는 서버가 필요 없는 정적 사이트라서, 이 설정이 들어가자 빌드 결과물이 엉뚱한 폴더로 나가기 시작했습니다.
 
 되돌린 방법은 단순했습니다.
 
